@@ -1,0 +1,143 @@
+# 投毒情报自进化 Playbook（AI 模型与训练数据投毒）
+
+这份文件记录「怎么收集、怎么判断、怎么变得更好」。每小时和每天的运行都先读它、按它执行，再根据效果改写它（Mission、用户钉住的内容除外）。结构参照同机 vuln-intel 的 playbook 与 skill `self-evolving-vuln-intel`。
+
+## Mission
+（Kevin 指定，未经他同意不改）
+- 追踪范围：训练/微调数据集投毒；带后门/木马的模型；Hugging Face 等模型中心上的恶意模型（pickle/反序列化、trust_remote_code、GGUF 等载荷）；RAG/知识库投毒；Agent 工具与 MCP 工具投毒；由提示注入驱动的记忆/数据投毒；相关论文、厂商公告、真实事件与 PoC。
+- **日报**：每天北京时间 06:00（UTC+8，前后 15 分钟内）送达；**必须含「重大事件」一节**，把过去 24 小时内已即时提醒过的事件也再列一遍并带上后续进展，没有就写「过去 24 小时无重大事件」。周末照发。
+- **重大事件提醒**：每天 07:00–23:00 每小时检查一次；只有达到下方「重大事件」标准才打扰用户，平时安静。每条事件只提醒一次。
+- 送达方式：Grok Bot 对话（聊天）。全文简体中文。
+- 发布目标：公开仓库 [binary-1024/posioning_news](https://github.com/binary-1024/posioning_news)（main 分支）。日报、当日情报条目、更新后的 playbook，以及达到标准的重大事件提醒，同步到该仓库；不替用户在其他地方发消息。
+- 每条具体说法附来源 URL，未知就写「未知」。
+
+## Quality rubric
+1. 每一条具体说法都附来源 URL；没有来源的不写进日报或提醒。
+2. 不编造账号、论文、数字、引文；X 帖子里的数字若未回溯到原文，标「未核实（仅 X 转述）」。
+3. 重大事件须满足下方 Severity rules（含 ≥2 个独立来源且至少 1 个权威来源）；同一事件只提醒一次。
+4. 区分「研究 PoC」与「在野事件」：论文/PoC 进日报“研究动态”，不当成事件提醒；下载数≠受害人数，必须写清口径。
+5. X 新闻摘要（search_news 或自动生成的 AI 摘要号）以及厂商营销号，永远不能作为提醒的唯一依据。
+6. 新账号必须先核实确实存在、简介与领域相符、并反复发布相关内容，才能从 trial 升到 watch；警惕同名/空壳账号（已踩坑，见 accounts.json 的 rejected_namesakes）。
+7. 用户钉住的来源/规则/Mission 不得自动删除；结构性大改只作为建议提给用户。
+8. 文件保持精简，优先替换过时内容；Run log 保留约 24 条近期记录。
+
+## X 额度预算（与 vuln-intel 共用，每用户 30 次/分钟、1000 次/天）
+- vuln-intel 每轮约 14–26（最多 ~75）次，约每小时一轮；我们必须自我限流。
+- **每小时轮 ≤8 次 X 调用**（目标 7）：ACC1 批量 `from:` 账号搜索 1 + Q3 + Q2 + Q5 + Q6 各 1 + 轮换 1 个（Q1/Q4/Q7/Q8 之一）+ 预留 1（核验/探索，如 get_posts_by_id 或 get_users_by_usernames）。
+- **每日运行 ≤30 次**：先跑一轮小时轮（≤8）+ 全部 Q1–Q8 回溯 24h（≤8）+ 账号核实/发现（≤6）+ 预留（≤8）。
+- 合计估算：17 个小时轮×≤8 + 30 ≈ ≤166 次/天（约占 1000 的 17%）。
+- 每次调用返回尾部会有 “X reads left … N of 1000 today”：若剩余 <300，小时轮降到 ≤4 次（ACC1+Q3+Q5+Q6）；若 <100，只跑 ACC1+Q3；并在 Run log 记下。
+- 批量规则：账号用 `from:a OR from:b …` 合并成一次搜索（get_users_posts 需要数字 id，逐账号取太贵）；用 `start_time=上次运行时间`；`max_results` 15–25；调用时传 `write_to_file=true`，再用 `python3 triage.py <结果文件> --query <ID>` 过滤去重，代理只读脚本输出的候选。
+- 先用网页端（WebSearch/WebFetch）做核验与第二来源，不占 X 额度。
+
+## Sources
+级别说明：`core` 每小时必查；`watch` 并入批量 from: 搜索或按需查；`trial` 为未证明价值的候选，约 2 周无产出降级、约 4 周无产出剔除（非钉住）。账号全部经 x 连接器核实存在（2026-11-29）。
+
+| 来源 | 类型 | 级别 | 上次有用日期 | 备注 |
+|---|---|---|---|---|
+| @JFrogSecurity | X 账号 | core | 2026-11-24 | 发布 ARTEX 代理在 Hugging Face 上投放恶意模型的调查（2125250588283744408）；模型仓库恶意软件一手来源 |
+| @wunderwuzzi23 | X 账号 | core | — | Agent 提示注入、记忆投毒一手研究者；近两周关键词帖无命中，保留观察 |
+| @florian_tramer | X 账号 | watch | — | 投毒/对抗 ML 学者；近期帖子多为闲谈，留作论文线索 |
+| @huggingface | X 账号 | watch | — | 平台声明/下架口径的官方渠道，但日常几乎全是产品营销；仅在事件核验时查 |
+| @javirandor | X 账号 | watch | — | X 简介称在 Anthropic 做安全研究；arXiv 2610.37741 作者栏有同名作者 Javier Rando（是否同一人未逐项核实）；近期有原创帖但关键词未命中 |
+| @KGreshake | X 账号 | watch | — | 间接提示注入论文作者；近期多为转推 |
+| @mbrg0 | X 账号 | watch | — | Agent 攻防；近期多为转推 |
+| @OX__Security | X 账号 | watch | 2026-11-23 | 2026-11-23 发布 542,207 个 npm/PyPI/MCP/Skill 组件分析（2124869047766393109）；厂商研究，带营销色彩（该账号经搜索结果确认存在，ox_security 为空壳同名号） |
+| @PromptArmor | X 账号 | watch | 2026-11-18 | 2026-11-18 发布跨行业间接提示注入测试（2123114539478884677）；显示名为个人名，品牌归属需读其站点确认 |
+| @ReversingLabs | X 账号 | watch | 2026-11-19 | 2026-11-19 同一事件分析（2123506672706494682）；历史上有 ML 模型文件恶意软件研究，需关键词过滤 |
+| @rez0__ | X 账号 | watch | — | AI 应用安全研究者，发帖杂、转推多 |
+| @simonw | X 账号 | watch | — | 提示注入长期记录者；发帖量大、AI 综合内容多，噪声高，需关键词过滤 |
+| @SocketSecurity | X 账号 | watch | 2026-11-17 | 2026-11-17 微软 agent-framework PyPI 包被入侵（2122832360366325864）；偏通用供应链，需关键词过滤 |
+| @trailofbits | X 账号 | watch | 2026-11-27 | 2026-11-27 帖：LiteLLM 安全修复（2126286058610360340）；偶有 AI/MCP 审计内容 |
+| @AISecurityInst | X 账号 | trial | — | 近期为招聘帖；留意其投毒/后门论文 |
+| @aivillage_dc | X 账号 | trial | — | 最近一条 2026-09-28 |
+| @dreadnode | X 账号 | trial | — | 偏评测排行榜，与投毒关联弱 |
+| @hiddenlayersec | X 账号 | trial | — | 最近一条 2025-11-13；X 上基本静默，改看其官网博客 |
+| @IncidentsDB | X 账号 | trial | — | 最近一条 2026-01-20（转推） |
+| @InvariantLabsAI | X 账号 | trial | — | 最近一条 2025-06-24（回复 @snyksec 的公告帖，内容未核实）；X 上基本静默 |
+| @joshua_saxe | X 账号 | trial | — | AI×安全评论，非投毒专精 |
+| @LakeraAI | X 账号 | trial | — | 最近一条 2025-11-21，已近一年静默；按规则可降级/剔除 |
+| @llm_sec | X 账号 | trial | — | 最近一条 2026-03-16；曾是 LLM 安全论文聚合号，已近 8 个月静默 |
+| @MITREattack | X 账号 | trial | — | ATT&CK 账号；ATLAS 专属账号未找到（mitre_atlas 不存在）；改看 atlas.mitre.org |
+| @owasp | X 账号 | trial | — | OWASP 主账号；GenAI 项目专属账号未找到（OWASP_GenAI/OWASPGenAI/genaisec 均不存在）；改看 genai.owasp.org |
+| @Pillar_sec | X 账号 | trial | — | 最近一条 2026-10-30 为万圣节营销帖；高营销噪声 |
+| @ProtectAICorp | X 账号 | trial | — | 最近一条 2025-04（转推）；基本弃用，改看 huntr/官网博客。注意 @ProtectAi 与 @ProtectAICorp 不同：前者是 YUTA 粉丝号 |
+| @SplxAI | X 账号 | trial | — | 最近一条 2025-11-04（转推） |
+| @TalosSecurity | X 账号 | trial | — | 近期帖与 AI 智能体网络攻击相关（ARTEX 框架），与投毒关联弱 |
+| @Unit42_Intel | X 账号 | trial | — | 近两周命中的均为通用恶意软件/供应链，与投毒关联弱 |
+| @zicokolter | X 账号 | trial | — | 学者，近期多为转推 |
+| arXiv cs.CR / cs.LG 检索（poison*、backdoor、trojan 关键词） (https://arxiv.org/list/cs.CR/new) | 网站 | core | — | 每日跑一次；论文只进日报，不即时提醒；X 上论文转述必须回溯到 arXiv 原文 |
+| JFrog Security Research 博客 (https://research.jfrog.com) | 网站 | core | 2026-11-24 | HF/PyPI 恶意模型一手来源 |
+| Pluto Security 博客 (https://pluto.security/blog/) | 网站 | watch | 2026-10-28 | Load/Mine 活动一手来源 |
+| Malspark 博客 (https://malspark.com/blog/) | 网站 | watch | 2026-11-27 | GGUF 恶意模型一手来源；新晋，待观察产出频率 |
+| ZDI 已发布 advisory (https://www.zerodayinitiative.com/advisories/published/) | 网站 | watch | 2026-11-24 | PyTorch/DeepSpeed 等模型加载 RCE |
+| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories) | 网站 | watch | — | GHSA/CVE 官方信号；用于“第二来源”核验 |
+| Hugging Face 官方博客/状态与安全公告 (https://huggingface.co/blog) | 网站 | watch | — | 平台声明口径；X 账号 @huggingface 几乎全是营销 |
+| huntr（AI/ML 漏洞赏金） (https://huntr.com) | 网站 | trial | — | X 账号为空壳，直接看网站；是否有可抓取的公开列表待验证 |
+| AI Incident Database (https://incidentdatabase.ai) | 网站 | trial | — | 事件库；更新慢，用于补充历史事件 |
+| AVID（AI Vulnerability Database） (https://avidml.org) | 网站 | trial | — | X 账号 AVIDml 已被封禁；网站可读性待验证 |
+| MITRE ATLAS (https://atlas.mitre.org) | 网站 | trial | — | 分类参考；X 无专属账号 |
+| OWASP GenAI Security Project (https://genai.owasp.org) | 网站 | trial | — | LLM Top 10（含数据与模型投毒）；X 无专属账号 |
+| BleepingComputer / Infosecurity Magazine (https://www.bleepingcomputer.com) | 网站 | watch | — | 仅作第二来源，不作唯一来源；仅在需要第二来源时查 |
+
+已核实不是目标的同名/空壳账号、不存在的账号见 `accounts.json` 的 `rejected_namesakes` 与 `not_found_or_unverified`（例如 @ProtectAi 是 YUTA 粉丝号、@hiddenlayer 是空壳、@AVIDml 已被封禁）。找不到 OWASP GenAI 与 MITRE ATLAS 的专属 X 账号，改用网站。
+
+## Queries
+完整语句与正则在 `keywords.json`。「有用」指人工判读后有价值的条数（2026-11-29 设置时回溯 2026-11-22 起的窗口得到，仅作起点）。
+
+| 查询 | 频率 | 语句 | 上次收益 | 备注 |
+|---|---|---|---|---|
+| Q1 数据投毒(英) | rotate | `"data poisoning" ("training data" OR dataset OR LLM OR model) -is:retweet lang:en` | 2026-11-29：原始 20 / 有用 1 | 噪声极高：多为科普/教学/营销帖和 @grok 回复；仅命中 1 条含论文链接的帖子。建议加 has:links 或并入 Q7 |
+| Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-11-29：原始 20 / 有用 8 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
+| Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-11-29：原始 20 / 有用 10 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
+| Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet lang:en` | 2026-11-29：原始 20 / 有用 1 | 几乎全是课程广告、科普、小号回复；仅 1 条论文帖（Palimpsestic Sovereignty，单一来源）有点价值 |
+| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "skills") (poisoning OR poisoned OR malicious OR "supply chain") (agent OR MCP) -is:retweet -is:reply lang:en has:links` | 2026-11-29：原始 15 / 有用 3 | 命中 OX Security 报告（多账号转述）、Snyk skill 分析；很多厂商小号复读同一篇报告，需按链接去重 |
+| Q6 中文投毒 | hourly | `(训练数据投毒 OR 数据投毒 OR 模型投毒 OR 后门攻击 OR 恶意模型 OR 投毒) (模型 OR 大模型 OR AI OR 数据集 OR 智能体) -is:retweet lang:zh` | 2026-11-29：原始 15 / 有用 3 | 政治类“认知战/大模型投毒”口水帖很多（噪声）；有用的是 HF 恶意模型科普、Berkeley 论文转述、ISO/IEC TS 25568 标准提案 |
+| Q7 论文线索(英) | daily | `(arxiv OR paper OR researchers) (poisoning OR backdoor OR "malicious model" OR "trojan") (pretraining OR "training data" OR "fine-tuning" OR LLM OR agent) -is:retweet -is:reply has:links lang:en` | 2026-11-29：原始 12 / 有用 1 | 噪声大（含 X 文章/加密项目）；lang:en 与 has:links 组合后只剩 12 条。论文线索改用 web 端 arXiv 检索更稳 |
+| Q8 中文 Agent/RAG/MCP 污染 | rotate | `(MCP OR RAG OR 智能体 OR Agent OR 知识库 OR 记忆) (投毒 OR 污染 OR 提示注入 OR 恶意) -is:retweet lang:zh` | 2026-11-29：原始 15 / 有用 3 | @BeitingG 每日 arXiv 论文推荐里常含“MCP 工具元数据投毒/多智能体共享记忆投毒”论文线索（需回溯 arXiv 原文）；其余多为评论 |
+| ACC1 核心+观察账号批量 from: | hourly | `(from:JFrogSecurity OR from:wunderwuzzi23 OR from:simonw OR from:hiddenlayersec OR from:mbrg0 OR from:KGreshake OR from:rez0__ OR from:trailofbits OR from:LakeraAI OR from:InvariantLabsAI OR from:florian_tramer OR from:javirandor OR from:llm_sec OR from:PromptArmor OR from:TalosSecurity OR from:Unit42_Intel OR from:SocketSecurity OR from:ReversingLabs OR from:huggingface OR from:Pillar_sec) (poison OR poisoning OR poisoned OR backdoor OR malicious OR "prompt injection" OR MCP OR pickle OR "Hugging Face" OR jailbreak OR "supply chain") -is:retweet` | 2026-11-29：原始 14 / 有用 4 | 回溯 2 周（start_time=2026-11-15）：JFrogSecurity、PromptArmor、SocketSecurity、ReversingLabs 命中；simonw/wunderwuzzi23/KGreshake 等无命中。每小时只需 start_time=上次运行时间 |
+
+演进规则：连续 3 轮有用=0 的查询必须改写或换成别的；Q1、Q4 目前就是候选改写对象（加 `has:links`、排除 `lang` 噪声、或并入 Q7）。
+
+## Severity rules
+**重大事件（立即提醒）**须同时满足：
+1. **严重性信号**：真实的模型/数据/智能体投毒或恶意载荷，影响面广或针对主流平台——例如 Hugging Face/其他模型中心上出现有真实恶意载荷的仓库（pickle/反序列化、trust_remote_code、GGUF 模板/尾部载荷、窃密/挖矿/远控）；主流数据集、模型权重、MCP/Skill 市场或 RAG 供应链被证实投毒；主流框架的模型加载 RCE 且无补丁；厂商公开确认的投毒/后门事件。
+2. **利用/PoC 信号**：已有在野利用或受害（下载/安装/外传凭据等可观测证据），或公开可复现 PoC，或厂商/平台已下架/发布公告。
+3. **来源要求**：≥2 个独立来源，其中至少 1 个权威来源（厂商 advisory/一手研究博客、Hugging Face 或平台官方声明、CVE/GHSA/ZDI advisory、原始研究者的 write-up）。X 新闻摘要、聚合/营销号、同源转述不算独立来源。
+4. **去重**：同一事件只提醒一次（seen.json 的 alerted_ids）；后续进展写进日报「重大事件」，不再单独提醒，除非出现性质升级（例如首次发现在野受害、出现补丁/下架、影响面扩大一个数量级）。
+5. 提醒内容：标题；事件概述；受影响平台/模型/版本；严重性与利用状态；下载数等数字写清口径；处置建议（IOC/自查/缓解）；来源链接；未知项写「未知」。
+
+**不算重大事件（进日报）**：纯研究论文/实验室 PoC（如 arXiv 预训练投毒）；厂商自测统计报告；科普/教学/营销帖；单一来源或仅 X 转述的传闻；与模型/数据投毒无关的通用恶意软件或供应链事件（边缘线索只在日报“相关线索”提及）。
+**升级例外**：论文若同时有真实受害或厂商确认已影响生产系统，则按第 1–3 条重新评估。
+
+## Lessons
+- （来自 vuln-intel 经验）噪声主要是营销号和自动生成的 X 新闻摘要；摘要永远不能作为提醒的唯一依据。
+- （来自 vuln-intel 经验）告警规则 = 严重性信号 + 利用/PoC 信号 + ≥2 个独立来源且含 ≥1 个权威来源；每条只提醒一次。
+- （来自 vuln-intel 经验）账号按 `from:a OR from:b …` 批量搜索，不要逐账号取时间线；get_users_posts 需要数字 id。
+- 同名账号陷阱：X 用户名不区分大小写，核对简介和粉丝数；@ProtectAi、@hiddenlayer、@NicholasCarlini、@huntrdev、@ox_security 都是错号/空壳，最初的候选名里一半找不到。
+- 官方 AI 安全公司号大多已不在 X 活跃（HiddenLayer、Lakera、Invariant、Protect AI、llm_sec 的最近帖子都在 2025 年或 2026-03 以前）；有效一手信号更多在厂商博客（JFrog、Pluto、Malspark）和 arXiv，X 主要用于发现与转述。
+- 一个事件会被几十个小号复读（例如 Mir2k GGUF、OX 报告），按链接/事件 id 合并后再判断，不要把转述数量当作独立来源数量。
+- “数据投毒”“RAG 投毒”“记忆投毒”的英文关键词搜索，噪声主要是课程广告、科普和 @grok 回复；中文“大模型投毒”大量是政治口水帖。命中必须再看是否带链接/一手证据。
+- 下载数不是受害人数；Hugging Face 的计数还会在下架前持续上涨，引用时要写日期。
+- 脚本 `triage.py` 只做初筛，summary_zh 与分类仍要人工补写；它会按正则漏掉“智能体框架 PyPI 被入侵”这类边缘事件，必要时人工补录。
+
+## Open questions
+1. 是否需要把「Agent 框架/依赖包供应链」（如微软 agent-framework PyPI 事件）算进范围？目前只作边缘线索。（需 Kevin 确认）
+2. HF 官方是否有可抓取的安全公告页/RSS？目前下架口径只在第三方页面引述 HF API，待找到官方来源。
+3. huntr、AVID、AI Incident Database 的网页是否有稳定可抓取的最新列表？
+4. 需要核实 Nicholas Carlini、Kai Greshake 等研究者当前是否仍以 X 为主要发布渠道（部分已迁往 Bluesky/Mastodon）。
+5. 论文线索：@BeitingG 的每日 arXiv 推荐提到“MCP 工具元数据投毒”“多智能体共享记忆投毒”论文，待回溯 arXiv 原文。
+6. （已答复，2026-11-29）日报等情报同步到公开仓库 [binary-1024/posioning_news](https://github.com/binary-1024/posioning_news)。见下方 Publishing。
+
+
+## Publishing
+发布目标：公开仓库 [binary-1024/posioning_news](https://github.com/binary-1024/posioning_news)，分支 `main`（已有 Apache-2.0 LICENSE，发布时不得覆盖或删除）。配置见 `publish.json`，暂存目录为 `publish-queue/`。本仓库只放可读的报告、当日情报条目、playbook 和公开账号清单；不上传 `LICENSE`（仓库已有）、`raw/`、`seen.json`、脚本（如 `triage.py`）。
+
+- **小时轮**：只更新本地状态（`intel/`、`seen.json`、playbook 的来源/查询收益与 Run log）。若触发重大事件提醒：把提醒稿写入 `publish-queue/reports/alerts/YYYY-MM-DD-<slug>.md`，并在聊天里发给用户；同一事件只提醒一次。
+- **日报轮**：把日报写入 `publish-queue/reports/daily/YYYY-MM-DD.md`，同时放入更新后的 `playbook.md` 和当天的 `intel/YYYY-MM-DD.jsonl`（条目只含 id、url、source、category、summary_zh、first_seen、alerted 及核验字段，不含原始帖文转储）。必要时同步 `README.md`、`sources/accounts.json`。
+- **推送之后**：成功推到 `main` 后，把本次队列里的文件复制到 `published/`（保持相对路径），再清空 `publish-queue/`（空目录 `reports/daily/` 与 `reports/alerts/` 各留一个 `.gitkeep`，以免下次丢失结构）。
+- **谁来推**：例程（routine）不能启动云端编码代理。因此，任何把文件写入 `publish-queue/` 的运行，都必须唤醒父 bot，由父 bot 用 `cloud-prompt.txt`（或当次生成的同等指令）启动云端代理，把队列文件逐字写入仓库、直接提交到 `main`（不开 PR），并回报提交 SHA。父 bot 确认推送成功后，再执行上一款的归档与清队列。
+
+## Run log
+- 2026-11-29 02:55 设置运行：核实 X 账号 31 个入库（12 个同名/空壳/封禁被拒，13 个不存在或未核实）；Q1–Q8 与 ACC1 各跑一次；写入 intel/2026-11-29.jsonl 共 12 条，其中 1 条标记 alert_candidate（Mir2k 恶意 GGUF，事件发生于 11-26~28，24h 内），其余事件发生在 24h 前，列入 06:00 日报；alerted 均为 false（设置阶段未向任何人发送消息）。X 调用共 13 次（含 2 次参数校验失败）；最后一次额度读数为 833/1000（之后又用 1 次）。
+- 2026-11-29 03:05 按用户要求把发布目标设为公开仓库 binary-1024/posioning_news（main）。写入 publish.json、publish-queue/（README、playbook、今日 intel、sources/accounts.json、空的 reports/daily 与 reports/alerts），并生成 cloud-prompt.txt 供父 bot 启动云端代理做首次提交。本步未推送、未发消息。
