@@ -435,6 +435,34 @@
    "notes": "最近一条 2025-11-04（转推）",
    "source": "seed",
    "added": "2026-11-29"
+  },
+  {
+   "username": "attrc",
+   "id": null,
+   "name": null,
+   "description": null,
+   "followers": null,
+   "verified_type": null,
+   "tier": "watch",
+   "category": null,
+   "last_useful": null,
+   "notes": "Andrew Case（Volatility/Volexity），ModelShield 合著者；2026-11-30 首发 innocent-charles sglang 恶意模型事件；X 核实 30k 粉丝",
+   "source": null,
+   "added": null
+  },
+  {
+   "username": "javierbits",
+   "id": null,
+   "name": null,
+   "description": null,
+   "followers": null,
+   "verified_type": null,
+   "tier": "trial",
+   "category": null,
+   "last_useful": null,
+   "notes": "RepoBeagle 作者，HF 恶意仓库实测帖；工具推广色彩",
+   "source": null,
+   "added": null
   }
  ],
  "rejected_namesakes": [
