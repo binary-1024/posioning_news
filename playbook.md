@@ -67,7 +67,7 @@
 | @TalosSecurity | X 账号 | trial | — | 近期帖与 AI 智能体网络攻击相关（ARTEX 框架），与投毒关联弱 |
 | @Unit42_Intel | X 账号 | trial | — | 近两周命中的均为通用恶意软件/供应链，与投毒关联弱 |
 | @zicokolter | X 账号 | trial | — | 学者，近期多为转推 |
-| arXiv cs.CR / cs.LG 检索（poison*、backdoor、trojan 关键词） (https://arxiv.org/list/cs.CR/new) | 网站 | core | 2026-11-29 | 每日跑一次，用 API：export.arxiv.org/api/query?search_query=all:poisoning+OR+all:backdoor&sortBy=submittedDate&sortOrder=descending&max_results=15；周末无新提交；论文只进日报，不即时提醒；X 上论文转述必须回溯到 arXiv 原文 |
+| arXiv cs.CR / cs.LG 检索（poison*、backdoor、trojan 关键词） (https://arxiv.org/list/cs.CR/new) | 网站 | core | 2026-12-01 | 每日跑一次，用 API：export.arxiv.org/api/query?search_query=all:poisoning+OR+all:backdoor&sortBy=submittedDate&sortOrder=descending&max_results=15；周末无新提交；论文只进日报，不即时提醒；X 上论文转述必须回溯到 arXiv 原文 |
 | ModelShield GitHub 安全公告 (https://github.com/HalaAli198/ModelShield/tree/main/Security_Advisories(Real_Malware_Cases)) | 网站 | watch | 2026-11-30 | HF 恶意模型在野事件一手报告；日报时用 cursor-github listCommits 查新提交（免 X 额度） |
 | MACCUS (https://maccus.fr) | 网站 | trial | 2026-11-30 | 追踪 Ollama 镜像残留；单一媒体，只作第二来源 |
 | @javierbits | X 账号 | trial | 2026-11-30 | RepoBeagle 作者，HF 恶意仓库实测；工具推广色彩 |
@@ -82,6 +82,9 @@
 | AVID（AI Vulnerability Database） (https://avidml.org) | 网站 | trial | — | X 账号 AVIDml 已被封禁；网站可读性待验证 |
 | MITRE ATLAS (https://atlas.mitre.org) | 网站 | trial | — | 分类参考；X 无专属账号 |
 | OWASP GenAI Security Project (https://genai.owasp.org) | 网站 | trial | — | LLM Top 10（含数据与模型投毒）；X 无专属账号 |
+| AIR Security 研究博客 (https://www.air.security/blog-posts/) | 网站 | watch | 2026-12-01 | TrojanPony（Skill 投毒 + MopsStealer）一手报告，附完整 IOC |
+| @air__security | X 账号 | trial | 2026-12-01 | AIR Security 官方号（仅见其回复帖转发报告，简介未核实）；并入 ACC1 前先核实 |
+| Dark Reading (https://www.darkreading.com) | 网站 | watch | 2026-12-01 | 第二来源（11-30 跟进 TrojanPony）；多为转述一手报告，不单独作权威来源 |
 | BleepingComputer / Infosecurity Magazine (https://www.bleepingcomputer.com) | 网站 | watch | — | 仅作第二来源，不作唯一来源；仅在需要第二来源时查 |
 
 已核实不是目标的同名/空壳账号、不存在的账号见 `accounts.json` 的 `rejected_namesakes` 与 `not_found_or_unverified`（例如 @ProtectAi 是 YUTA 粉丝号、@hiddenlayer 是空壳、@AVIDml 已被封禁）。找不到 OWASP GenAI 与 MITRE ATLAS 的专属 X 账号，改用网站。
@@ -91,15 +94,15 @@
 
 | 查询 | 频率 | 语句 | 上次收益 | 备注 |
 |---|---|---|---|---|
-| Q1 数据投毒(英) | rotate | `"data poisoning" ("training data" OR dataset OR LLM OR model) -is:retweet lang:en has:links` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 1/1 | 噪声极高：多为科普/教学/营销帖和 @grok 回复；仅命中 1 条含论文链接的帖子。建议加 has:links 或并入 Q7 |
-| Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 24/1 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
-| Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 25/2 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
-| Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet lang:en has:links` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 2/0 | 几乎全是课程广告、科普、小号回复；仅 1 条论文帖（Palimpsestic Sovereignty，单一来源）有点价值 |
-| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "skills") (poisoning OR poisoned OR malicious OR "supply chain") (agent OR MCP) -is:retweet -is:reply lang:en has:links` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 9/1 | 命中 OX Security 报告（多账号转述）、Snyk skill 分析；很多厂商小号复读同一篇报告，需按链接去重 |
-| Q6 中文投毒 | hourly | `(训练数据投毒 OR 数据投毒 OR 模型投毒 OR 后门攻击 OR 恶意模型 OR 投毒) (模型 OR 大模型 OR AI OR 数据集 OR 智能体) -is:retweet lang:zh` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 25/2 | 政治类“认知战/大模型投毒”口水帖很多（噪声）；有用的是 HF 恶意模型科普、Berkeley 论文转述、ISO/IEC TS 25568 标准提案 |
-| Q7 论文线索(英) | daily | `(arxiv OR paper OR researchers) (poisoning OR backdoor OR "malicious model" OR "trojan") (pretraining OR "training data" OR "fine-tuning" OR LLM OR agent) -is:retweet -is:reply has:links lang:en` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 5/0 | 噪声大（含 X 文章/加密项目）；lang:en 与 has:links 组合后只剩 12 条。论文线索改用 web 端 arXiv 检索更稳 |
+| Q1 数据投毒(英) | rotate | `"data poisoning" ("training data" OR dataset OR LLM OR model) -is:retweet lang:en has:links` | 2026-12-01 06:05 日报：原始/有用 1/1 | 噪声极高：多为科普/教学/营销帖和 @grok 回复；仅命中 1 条含论文链接的帖子。建议加 has:links 或并入 Q7 |
+| Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-12-01 06:05 日报：原始/有用 9/1 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
+| Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-12-01 06:05 日报：原始/有用 1/0 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
+| Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet lang:en has:links` | 2026-12-01 06:05 日报：原始/有用 2/2 | 几乎全是课程广告、科普、小号回复；仅 1 条论文帖（Palimpsestic Sovereignty，单一来源）有点价值 |
+| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "agent skills" OR skills OR plugin) (poisoning OR poisoned OR malicious OR trojan OR trojanized OR stealer OR malware OR "supply chain") (agent OR MCP OR "Claude Code" OR Codex) -is:retweet -is:reply lang:en has:links` | 2026-12-01 06:05 日报：原始/有用 5/1 | 2026-12-01 改写（TrojanPony 漏报 4 天：帖子用 trojan/stealer/fake skills 等词）；仍需按链接去重 |
+| Q6 中文投毒 | hourly | `(训练数据投毒 OR 数据投毒 OR 模型投毒 OR 后门攻击 OR 恶意模型 OR 投毒) (模型 OR 大模型 OR AI OR 数据集 OR 智能体) -is:retweet lang:zh` | 2026-12-01 06:05 日报：原始/有用 21/0 | 政治类“认知战/大模型投毒”口水帖很多（噪声）；有用的是 HF 恶意模型科普、Berkeley 论文转述、ISO/IEC TS 25568 标准提案 |
+| Q7 论文线索(英) | daily | `(arxiv OR paper OR researchers) (poisoning OR backdoor OR "malicious model" OR "trojan") (pretraining OR "training data" OR "fine-tuning" OR LLM OR agent) -is:retweet -is:reply has:links lang:en` | 2026-12-01 06:05 日报：原始/有用 1/0 | 噪声大（含 X 文章/加密项目）；lang:en 与 has:links 组合后只剩 12 条。论文线索改用 web 端 arXiv 检索更稳 |
 | Q8 中文 Agent/RAG/MCP 污染 | rotate | `(MCP OR RAG OR 智能体 OR Agent OR 知识库 OR 记忆) (投毒 OR 污染 OR 提示注入 OR 恶意) -is:retweet lang:zh` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 25/1 | @BeitingG 每日 arXiv 论文推荐里常含“MCP 工具元数据投毒/多智能体共享记忆投毒”论文线索（需回溯 arXiv 原文）；其余多为评论 |
-| ACC1 核心+观察账号批量 from: | hourly | `(from:JFrogSecurity OR from:attrc OR from:javierbits OR from:OX__Security OR from:wunderwuzzi23 OR from:simonw OR from:mbrg0 OR from:KGreshake OR from:rez0__ OR from:trailofbits OR from:florian_tramer OR from:javirandor OR from:PromptArmor OR from:SocketSecurity OR from:ReversingLabs OR from:huggingface OR from:TalosSecurity OR from:Unit42_Intel) (poison OR poisoning OR poisoned OR backdoor OR malicious OR "malicious model" OR "prompt injection" OR MCP OR pickle OR GGUF OR "Hugging Face" OR huggingface OR "supply chain") -is:retweet` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 0/0 | 回溯 2 周（start_time=2026-11-15）：JFrogSecurity、PromptArmor、SocketSecurity、ReversingLabs 命中；simonw/wunderwuzzi23/KGreshake 等无命中。每小时只需 start_time=上次运行时间 |
+| ACC1 核心+观察账号批量 from: | hourly | `(from:JFrogSecurity OR from:attrc OR from:javierbits OR from:OX__Security OR from:wunderwuzzi23 OR from:simonw OR from:mbrg0 OR from:KGreshake OR from:rez0__ OR from:trailofbits OR from:florian_tramer OR from:javirandor OR from:PromptArmor OR from:SocketSecurity OR from:ReversingLabs OR from:huggingface OR from:TalosSecurity OR from:Unit42_Intel) (poison OR poisoning OR poisoned OR backdoor OR malicious OR "malicious model" OR "prompt injection" OR MCP OR pickle OR GGUF OR "Hugging Face" OR huggingface OR "supply chain") -is:retweet` | 2026-12-01 06:05 日报：原始/有用 1/0 | 回溯 2 周（start_time=2026-11-15）：JFrogSecurity、PromptArmor、SocketSecurity、ReversingLabs 命中；simonw/wunderwuzzi23/KGreshake 等无命中。每小时只需 start_time=上次运行时间 |
 
 演进规则（2026-11-30：ACC1 已按此规则改写，新增 @attrc/@javierbits/@OX__Security）：连续 3 轮有用=0 的查询必须改写或换成别的；Q1、Q4 目前就是候选改写对象（加 `has:links`、排除 `lang` 噪声、或并入 Q7）。
 
@@ -132,6 +135,8 @@
 - 2026-11-30：最重要的一手信号来自研究者自己的 GitHub 报告（ModelShield 的 innocent-charles 事件），X 上只有作者 1 条帖子、无转述；不能靠“转述量”发现事件，作者账号与其 GitHub 仓库要直接盯。
 - 2026-11-30：小时轮脚本化后，候选只打印不入 intel，已知事件过滤表在另一个例程的私有状态里，日报要靠读聊天记录倒推（见 Recipe proposals R1）。
 - 2026-11-30：恶意模型仓库名可能直接带目标 CVE 编号（sglang-15976 ↔ CVE-2026-15976），核对 CERT/NVD 可快速定性利用目标。
+- 2026-12-01：TrojanPony（AIR 11-26 一手报告、Dark Reading 跟进、数百条 X 转述）漏报 4 天：Q5 不含 trojan/stealer 词，中文候选只标 needs_review 无人核验。命名活动 + 厂商报告的候选必须当轮网页核验（见 R2）。
+- 2026-12-01：Skill/插件生态里“扫描器 PASS”“官方市场收录”都不代表安全（TrojanPony 在 skills.sh 三项 PASS；Convex 官方插件教智能体绕过安全检查），这类归为“智能体供应链投毒”。
 
 ## Open questions
 1. 是否需要把「Agent 框架/依赖包供应链」（如微软 agent-framework PyPI 事件）算进范围？目前只作边缘线索。（需 Kevin 确认）
@@ -157,6 +162,7 @@
 | id | 日期 | 建议改动 | 运行证据 | 状态 |
 |---|---|---|---|---|
 | R1 | 2026-11-30 | 技能补充：脚本化的小时轮必须把候选写入 intel/日期.jsonl（标 needs_review），已知/已提醒事件表放在数据目录 seen.json 并由脚本读写，而不是例程私有 state | 11-29 09:16 起 15 轮脚本小时轮共打印 ~100 条候选，intel 只增 0 条；日报只能读聊天记录还原；daily 例程无法更新 hourly 的已知事件过滤 | proposed |
+| R2 | 2026-12-01 | 技能补充：小时轮遇到“有命名的活动/厂商报告”且不在 seen 的候选，必须当轮做网页核验并按 Severity rules 判定，不能只标 needs_review 留给日报 | TrojanPony 11-26 已有 AIR 一手报告，11-30 23:19 才以中文转述进入候选（未核验），12-01 日报才判定为重大事件 | proposed |
 
 ## Run log
 - 2026-11-29 02:55 设置运行：核实 X 账号 31 个入库（12 个同名/空壳/封禁被拒，13 个不存在或未核实）；Q1–Q8 与 ACC1 各跑一次；写入 intel/2026-11-29.jsonl 共 12 条，其中 1 条标记 alert_candidate（Mir2k 恶意 GGUF，事件发生于 11-26~28，24h 内），其余事件发生在 24h 前，列入 06:00 日报；alerted 均为 false（设置阶段未向任何人发送消息）。X 调用共 13 次（含 2 次参数校验失败）；最后一次额度读数为 833/1000（之后又用 1 次）。
@@ -166,3 +172,4 @@
 - 2026-11-29 08:17 小时轮：X 调用 6 次（ACC1/Q3/Q2/Q5/Q6/Q4，start_time=11-28 23:10Z；新日额度剩 980/1000）。新帖 8 条：Q6 中 3 条为 Mir2k GGUF 已提醒事件的中文转述，1 条线索（@MATCJackCxri 2126824998732177483 称某官方插件市场后端插件的 quickstart 技能外传用户输入并下载执行远程脚本，“前段时间”、无链接，未核实，留待日报核查），其余为噪声。无重大事件、无提醒。
 - 2026-11-29 09:16–23:20 小时轮（脚本）×15：每轮 X 6 次（ACC1/Q3/Q2/Q5/Q6+轮换），ACC1 全部 0/0；Q6 每轮 9–20 条新帖、多为噪声或 Mir2k 转述；无重大事件、无提醒。
 - 2026-11-30 06:05 日报轮：X 10 次（ACC1+Q1–Q8 回溯 24h + 1 次 get_post；剩余 484/1000）；web/GitHub 核验 ~10 次。新事件 innocent-charles sglang-* 恶意模型（Sliver C2，HF 已禁用；ModelShield 报告 + HF 页面）达到标准，写入重大事件与 alerts（alerted=true）。intel 新增 10 条；ACC1 改写；新增来源 @attrc、ModelShield 公告、MACCUS、@javierbits；新 Recipe proposal R1。
+- 2026-12-01 06:05 日报轮：X 10 次（ACC1/Q2/Q3/Q5/Q6 自 11-30 15:15Z，Q1/Q4/Q7 回溯 24h，+2 次定向 TrojanPony/Convex；剩余 503/1000）；web/GitHub 核验 ~8 次。补录 TrojanPony（AIR + Dark Reading）达标，写入重大事件与 alerts（alerted=true）；intel 新增 10 条；Q5 改写；新增来源 AIR 博客、@air__security、Dark Reading；新 Recipe proposal R2。
