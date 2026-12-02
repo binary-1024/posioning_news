@@ -75,7 +75,9 @@
 | Pluto Security 博客 (https://pluto.security/blog/) | 网站 | watch | 2026-10-28 | Load/Mine 活动一手来源 |
 | Malspark 博客 (https://malspark.com/blog/) | 网站 | watch | 2026-11-29 | GGUF 恶意模型一手来源；新晋，待观察产出频率 |
 | ZDI 已发布 advisory (https://www.zerodayinitiative.com/advisories/published/) | 网站 | watch | 2026-11-24 | PyTorch/DeepSpeed 等模型加载 RCE |
-| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories) | 网站 | watch | — | GHSA/CVE 官方信号；用于“第二来源”核验 |
+| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories?query=type%3Amalware+mcp) | 网站 | watch | 2026-12-02 | GHSA/CVE 官方信号；用于“第二来源”核验；type:malware mcp 过滤可一次看到批量恶意 MCP 包（12-02 单日 11 个） |
+| StepSecurity 博客 (https://www.stepsecurity.io/blog) | 网站 | trial | 2026-12-02 | TrojanPony fork 复查（12-02），事件后续一手分析 |
+| Adversa AI 月报 (https://adversa.ai/blog/) | 网站 | trial | 2026-12-02 | Agent 技能安全月度汇总，二手，适合找线索 |
 | Hugging Face 官方博客/状态与安全公告 (https://huggingface.co/blog) | 网站 | watch | — | 平台声明口径；X 账号 @huggingface 几乎全是营销 |
 | huntr（AI/ML 漏洞赏金） (https://huntr.com) | 网站 | trial | — | X 账号为空壳，直接看网站；是否有可抓取的公开列表待验证 |
 | AI Incident Database (https://incidentdatabase.ai) | 网站 | trial | — | 事件库；更新慢，用于补充历史事件 |
@@ -144,6 +146,10 @@
 
 - 2026-12-02：Lazarus（MSR 11-10）与 Knostic mcp-doctor（11-20）都晚了 2 周以上才收录：纯博客发布、X 转述少且用词不命中。日报须固定做一次网页新闻检索（THN/厂商博客 + “Hugging Face malicious / MCP malicious npm / model backdoor” 关键词），不只依赖 X。
 - 2026-12-02：“把模型中心当分发渠道”（JFrog 3,501 个 HF Spaces 游戏外挂诱饵）也按重大事件处理，但须写清：载荷不在 HF 上、不是权重投毒、诱饵页数≠受害数。
+- 2026-12-02：Kevin 采纳 R1、R2，技能已改写：候选必须写入 intel、已知事件以 seen.json alerted_ids 为准、脚本从 keywords/accounts 读取；命名活动/厂商报告的候选当轮网页核验并判定；日报从 intel 文件汇总并每天做一次网页新闻检索。
+
+- 2026-12-02：GitHub Advisory 恶意包条目（GHSA，CWE-506）+ “MCP malicious npm” 网页检索能找回 X 上零转述的 MCP 恶意包活动（REF8801/Apex），值得日报固定查一次 GHSA malware 列表。
+- 2026-12-03：已提醒事件的后续（StepSecurity 复查、TechRadar、Vig Post 核查）全在二线博客/媒体，X 九条查询零命中；日报对每个已提醒事件名做一次网页检索。
 
 ## Open questions
 1. 是否需要把「Agent 框架/依赖包供应链」（如微软 agent-framework PyPI 事件）算进范围？目前只作边缘线索。（需 Kevin 确认）
@@ -168,8 +174,8 @@
 
 | id | 日期 | 建议改动 | 运行证据 | 状态 |
 |---|---|---|---|---|
-| R1 | 2026-11-30 | 技能补充：脚本化的小时轮必须把候选写入 intel/日期.jsonl（标 needs_review），已知/已提醒事件表放在数据目录 seen.json 并由脚本读写，而不是例程私有 state | 11-29 09:16 起 15 轮脚本小时轮共打印 ~100 条候选，intel 只增 0 条；日报只能读聊天记录还原；daily 例程无法更新 hourly 的已知事件过滤 | proposed |
-| R2 | 2026-12-01 | 技能补充：小时轮遇到“有命名的活动/厂商报告”且不在 seen 的候选，必须当轮做网页核验并按 Severity rules 判定，不能只标 needs_review 留给日报 | TrojanPony 11-26 已有 AIR 一手报告，11-30 23:19 才以中文转述进入候选（未核验），12-01 日报才判定为重大事件 | proposed |
+| R1 | 2026-11-30 | 技能补充：脚本化的小时轮必须把候选写入 intel/日期.jsonl（标 needs_review），已知/已提醒事件表放在数据目录 seen.json 并由脚本读写，而不是例程私有 state | 11-29 09:16 起 15 轮脚本小时轮共打印 ~100 条候选，intel 只增 0 条；日报只能读聊天记录还原；daily 例程无法更新 hourly 的已知事件过滤 | approved 2026-12-02 |
+| R2 | 2026-12-01 | 技能补充：小时轮遇到“有命名的活动/厂商报告”且不在 seen 的候选，必须当轮做网页核验并按 Severity rules 判定，不能只标 needs_review 留给日报 | TrojanPony 11-26 已有 AIR 一手报告，11-30 23:19 才以中文转述进入候选（未核验），12-01 日报才判定为重大事件 | approved 2026-12-02 |
 
 ## Run log
 - 2026-11-29 02:55 设置运行：核实 X 账号 31 个入库（12 个同名/空壳/封禁被拒，13 个不存在或未核实）；Q1–Q8 与 ACC1 各跑一次；写入 intel/2026-11-29.jsonl 共 12 条，其中 1 条标记 alert_candidate（Mir2k 恶意 GGUF，事件发生于 11-26~28，24h 内），其余事件发生在 24h 前，列入 06:00 日报；alerted 均为 false（设置阶段未向任何人发送消息）。X 调用共 13 次（含 2 次参数校验失败）；最后一次额度读数为 833/1000（之后又用 1 次）。
@@ -181,3 +187,10 @@
 - 2026-11-30 06:05 日报轮：X 10 次（ACC1+Q1–Q8 回溯 24h + 1 次 get_post；剩余 484/1000）；web/GitHub 核验 ~10 次。新事件 innocent-charles sglang-* 恶意模型（Sliver C2，HF 已禁用；ModelShield 报告 + HF 页面）达到标准，写入重大事件与 alerts（alerted=true）。intel 新增 10 条；ACC1 改写；新增来源 @attrc、ModelShield 公告、MACCUS、@javierbits；新 Recipe proposal R1。
 - 2026-12-01 06:05 日报轮：X 10 次（ACC1/Q2/Q3/Q5/Q6 自 11-30 15:15Z，Q1/Q4/Q7 回溯 24h，+2 次定向 TrojanPony/Convex；剩余 503/1000）；web/GitHub 核验 ~8 次。补录 TrojanPony（AIR + Dark Reading）达标，写入重大事件与 alerts（alerted=true）；intel 新增 10 条；Q5 改写；新增来源 AIR 博客、@air__security、Dark Reading；新 Recipe proposal R2。
 - 2026-12-02 06:05 日报轮：X 8 次（ACC1/Q2/Q3/Q5/Q6 自 12-01 15:13Z，Q1/Q4/Q7 回溯 24h；剩余 455/1000）；网页核验约 14 次（arXiv API 403，改读列表页）。新重大事件 JFrog HF Spaces 游戏外挂窃密（JFrog + THN，HF 已禁用；alerted=true）；TrojanPony 后续；intel 新增 8 条；Q4 改写、Q6 加排除词；新增来源 Knostic/CertiK/MSR（trial）、THN（watch）。R1/R2 仍为 proposed，无新增 proposal。
+- 2026-12-02 18:13 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q8 自 09:15Z；剩余约 802/1000）；ACC1/Q2/Q3 0 条，Q5 1（已见），Q6 4→2、Q8 10→1 入 intel（needs_review，均为科普/泛谈）。网页检索 3 次：补录 REF8801/Apex npm 恶意 MCP+AI CLI（Corgea+GHSA+SafeDep，11-24 已下架，旧事件、受害未知）→ 进日报，未提醒。无重大事件。
+- 2026-12-02 19:18 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q1 自 10:13Z；剩余 772/1000）；仅 Q6 7→2 入 intel（needs_review：记忆防投毒论文转述、微软 CyberStrikeAI 入侵转述，非投毒）。网页 2 次：补录 Island FakeGit/AgentBaiting（800+ 假 Skill/MCP 仓库投 SmartLoader，2026-07 旧事件）作背景，未提醒。无重大事件。
+- 2026-12-02 20:11 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q4 自 11:18Z；剩余 766/1000）；原始 10 条全为噪声/无关，intel 无新增。网页 1 次：补录 GHSA-8gcm-7x3j-vrx2（@go-gost/mcp-linux-arm64 恶意包，单一来源）进日报。无重大事件。
+- 2026-12-02 21:14 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q7 自 12:11Z；剩余 748/1000）；原始 8 条全为噪声/无关。网页 1 次：JFrog ARTEX 已收录（11-29）；补录 GHSA-6j9r-p7q3-pvv7（remote-harness-mcp 恶意包，单一来源）进日报。无重大事件。
+- 2026-12-02 22:16 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q8 自 13:14Z；剩余 718/1000）；原始 12 条，Q5 入 intel 2 条：Salt Labs MCP OAuth 一键账号接管研究（一手博客+Unite.AI，已协调披露，非投毒→日报相关线索）、C# Corner 科普。无重大事件。
+- 2026-12-02 23:11 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q1 自 14:14Z；剩余 700/1000）；原始仅 1 条（Q6，无关）；intel 无新增。无重大事件。
+- 2026-12-03 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-02 15:10Z，Q1/Q4/Q7/Q8 回溯 24h；原始 54、入库 3 均低价值；剩余 525/1000）；网页搜索 7、抓取 7。无新重大事件；补录 JFrog HF Spaces 与 TrojanPony 后续、Mir2k 核查、GHSA 12-02 批量 11 个恶意 MCP npm 包（单一来源未提醒）；新增来源 StepSecurity/Adversa（trial）。无 proposed 的 Recipe proposal。Q1 再次零收益，下轮改写。
