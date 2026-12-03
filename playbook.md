@@ -75,22 +75,23 @@
 | Pluto Security 博客 (https://pluto.security/blog/) | 网站 | watch | 2026-10-28 | Load/Mine 活动一手来源 |
 | Malspark 博客 (https://malspark.com/blog/) | 网站 | watch | 2026-11-29 | GGUF 恶意模型一手来源；新晋，待观察产出频率 |
 | ZDI 已发布 advisory (https://www.zerodayinitiative.com/advisories/published/) | 网站 | watch | 2026-11-24 | PyTorch/DeepSpeed 等模型加载 RCE |
-| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories?query=type%3Amalware+mcp) | 网站 | watch | 2026-12-02 | GHSA/CVE 官方信号；用于“第二来源”核验；type:malware mcp 过滤可一次看到批量恶意 MCP 包（12-02 单日 11 个） |
+| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories?query=type%3Amalware+mcp) | 网站 | watch | 2026-12-03 | GHSA/CVE 官方信号；用于“第二来源”核验；type:malware mcp 过滤可一次看到批量恶意 MCP 包（12-02 单日 11 个） |
 | StepSecurity 博客 (https://www.stepsecurity.io/blog) | 网站 | trial | 2026-12-02 | TrojanPony fork 复查（12-02），事件后续一手分析 |
 | Adversa AI 月报 (https://adversa.ai/blog/) | 网站 | trial | 2026-12-02 | Agent 技能安全月度汇总，二手，适合找线索 |
+| Apiiro 博客 (https://apiiro.com/blog/) | 网站 | trial | 2026-11-26 | MIOU 恶意 GitHub MCP 服务器一手报告（11-26/28）；WebFetch 被 403，靠网页检索与其 GitHub 检测仓库核验；X 上零命中，漏报 8 天 |
 | Hugging Face 官方博客/状态与安全公告 (https://huggingface.co/blog) | 网站 | watch | — | 平台声明口径；X 账号 @huggingface 几乎全是营销 |
 | huntr（AI/ML 漏洞赏金） (https://huntr.com) | 网站 | trial | — | X 账号为空壳，直接看网站；是否有可抓取的公开列表待验证 |
 | AI Incident Database (https://incidentdatabase.ai) | 网站 | trial | — | 事件库；更新慢，用于补充历史事件 |
 | AVID（AI Vulnerability Database） (https://avidml.org) | 网站 | trial | — | X 账号 AVIDml 已被封禁；网站可读性待验证 |
 | MITRE ATLAS (https://atlas.mitre.org) | 网站 | trial | — | 分类参考；X 无专属账号 |
 | OWASP GenAI Security Project (https://genai.owasp.org) | 网站 | trial | — | LLM Top 10（含数据与模型投毒）；X 无专属账号 |
-| AIR Security 研究博客 (https://www.air.security/blog-posts/) | 网站 | watch | 2026-12-01 | TrojanPony（Skill 投毒 + MopsStealer）一手报告，附完整 IOC |
+| AIR Security 研究博客 (https://www.air.security/blog-posts/) | 网站 | watch | 2026-12-03 | TrojanPony（Skill 投毒 + MopsStealer）一手报告，附完整 IOC |
 | @air__security | X 账号 | trial | 2026-12-01 | AIR Security 官方号（仅见其回复帖转发报告，简介未核实）；并入 ACC1 前先核实 |
 | Dark Reading (https://www.darkreading.com) | 网站 | watch | 2026-12-01 | 第二来源（11-30 跟进 TrojanPony）；多为转述一手报告，不单独作权威来源 |
 | Knostic 博客 (https://www.knostic.ai/blog) | 网站 | trial | 2026-11-20 | mcp-doctor StealC 一手分析（AgentMesh 扫描）；2026-12-02 才收录，需日报网页检索覆盖 |
 | CertiK 博客 (https://www.certik.com/blog) | 网站 | trial | 2026-11-30 | Weight2Shell 一手；Web3 安全厂商，AI 内容偶发 |
 | Microsoft Research 博客（AI 安全） (https://www.microsoft.com/en-us/research/blog/) | 网站 | trial | 2026-11-10 | Lazarus 休眠神经元后门一手；X 查询漏收 3 周 |
-| The Hacker News (https://thehackernews.com) | 网站 | watch | 2026-12-01 | 第二来源（JFrog HF Spaces、Weight2Shell、Lazarus）；日报固定检索一次 |
+| The Hacker News (https://thehackernews.com) | 网站 | watch | 2026-12-03 | 第二来源（JFrog HF Spaces、Weight2Shell、Lazarus）；日报固定检索一次 |
 | BleepingComputer / Infosecurity Magazine (https://www.bleepingcomputer.com) | 网站 | watch | — | 仅作第二来源，不作唯一来源；仅在需要第二来源时查 |
 
 已核实不是目标的同名/空壳账号、不存在的账号见 `accounts.json` 的 `rejected_namesakes` 与 `not_found_or_unverified`（例如 @ProtectAi 是 YUTA 粉丝号、@hiddenlayer 是空壳、@AVIDml 已被封禁）。找不到 OWASP GenAI 与 MITRE ATLAS 的专属 X 账号，改用网站。
@@ -100,11 +101,11 @@
 
 | 查询 | 频率 | 语句 | 上次收益 | 备注 |
 |---|---|---|---|---|
-| Q1 数据投毒(英) | rotate | `"data poisoning" ("training data" OR dataset OR LLM OR model) -is:retweet lang:en has:links` | 2026-12-02 06:05 日报：原始/有用 1/0 | 噪声极高：多为科普/教学/营销帖和 @grok 回复；仅命中 1 条含论文链接的帖子。建议加 has:links 或并入 Q7 |
+| Q1 数据投毒(英) | rotate | `("data poisoning" OR "dataset poisoning" OR "poisoned dataset" OR "poisoned model" OR "poisoned weights") (arxiv OR "Hugging Face" OR researchers OR disclosed OR malicious OR attack) -is:retweet -is:reply has:links` | 2026-12-04 06:05 日报：原始/有用 0/0 | 2026-12-04 改写（旧语句连续多轮零收益）：扩展同义词、要求证据词、去 lang:en；观察 3 轮 |
 | Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-12-02 06:05 日报：原始/有用 3/2 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
 | Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-12-02 06:05 日报：原始/有用 2/1 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
 | Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "retrieval poisoning" OR "document poisoning" OR "poisoned documents" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet has:links` | 2026-12-02 06:05 日报：原始/有用 0/0 | 2026-12-02 改写（连续零收益）：去掉 lang:en，加入 retrieval/document poisoning |
-| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "agent skills" OR skills OR plugin) (poisoning OR poisoned OR malicious OR trojan OR trojanized OR stealer OR malware OR "supply chain") (agent OR MCP OR "Claude Code" OR Codex) -is:retweet -is:reply lang:en has:links` | 2026-12-02 06:05 日报：原始/有用 8/3 | 2026-12-01 改写（TrojanPony 漏报 4 天：帖子用 trojan/stealer/fake skills 等词）；仍需按链接去重 |
+| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "agent skills" OR skills OR plugin) (poisoning OR poisoned OR malicious OR trojan OR trojanized OR stealer OR malware OR "supply chain") (agent OR MCP OR "Claude Code" OR Codex) -is:retweet -is:reply lang:en has:links` | 2026-12-04 06:05 日报：原始/有用 15/3 | 2026-12-01 改写（TrojanPony 漏报 4 天：帖子用 trojan/stealer/fake skills 等词）；仍需按链接去重 |
 | Q6 中文投毒 | hourly | `(训练数据投毒 OR 数据投毒 OR 模型投毒 OR 后门攻击 OR 恶意模型 OR 投毒) (模型 OR 大模型 OR AI OR 数据集 OR 智能体) -历史 -日本 -认知 -科研 -is:retweet lang:zh` | 2026-12-02 06:05 日报：原始/有用 15/0 | 2026-12-02 加排除词 -历史 -日本 -认知 -科研；有用信号仍多为一手报告的中文转述 |
 | Q7 论文线索(英) | daily | `(arxiv OR paper OR researchers) (poisoning OR backdoor OR "malicious model" OR "trojan") (pretraining OR "training data" OR "fine-tuning" OR LLM OR agent) -is:retweet -is:reply has:links lang:en` | 2026-12-02 06:05 日报：原始/有用 2/1 | 噪声大（含 X 文章/加密项目）；lang:en 与 has:links 组合后只剩 12 条。论文线索改用 web 端 arXiv 检索更稳 |
 | Q8 中文 Agent/RAG/MCP 污染 | rotate | `(MCP OR RAG OR 智能体 OR Agent OR 知识库 OR 记忆) (投毒 OR 污染 OR 提示注入 OR 恶意) -is:retweet lang:zh` | 2026-11-30 06:05 日报（窗口 24h）：原始/有用 25/1 | @BeitingG 每日 arXiv 论文推荐里常含“MCP 工具元数据投毒/多智能体共享记忆投毒”论文线索（需回溯 arXiv 原文）；其余多为评论 |
@@ -151,6 +152,8 @@
 - 2026-12-02：GitHub Advisory 恶意包条目（GHSA，CWE-506）+ “MCP malicious npm” 网页检索能找回 X 上零转述的 MCP 恶意包活动（REF8801/Apex），值得日报固定查一次 GHSA malware 列表。
 - 2026-12-03：已提醒事件的后续（StepSecurity 复查、TechRadar、Vig Post 核查）全在二线博客/媒体，X 九条查询零命中；日报对每个已提醒事件名做一次网页检索。
 
+- 2026-12-04：MIOU（Apiiro 11-26 一手，12-03 THN 跟进）又漏了 8 天：厂商博客首发、X 无转述，日报关键词网页检索也没覆盖“GitHub 克隆型 MCP 服务器”。这是第三次同类漏报（TrojanPony、Knostic、MIOU）。日报网页检索固定加 “malicious MCP server GitHub stealer” 与 “fake agent skills malware” 两条，并看 THN 当日 AI/供应链报道补漏。
+
 ## Open questions
 1. 是否需要把「Agent 框架/依赖包供应链」（如微软 agent-framework PyPI 事件）算进范围？目前只作边缘线索。（需 Kevin 确认）
 2. HF 官方是否有可抓取的安全公告页/RSS？（部分已答：仓库页面本身会显示禁用状态，可作平台信号；正式公告页仍未找到）
@@ -194,3 +197,6 @@
 - 2026-12-02 22:16 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q8 自 13:14Z；剩余 718/1000）；原始 12 条，Q5 入 intel 2 条：Salt Labs MCP OAuth 一键账号接管研究（一手博客+Unite.AI，已协调披露，非投毒→日报相关线索）、C# Corner 科普。无重大事件。
 - 2026-12-02 23:11 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q1 自 14:14Z；剩余 700/1000）；原始仅 1 条（Q6，无关）；intel 无新增。无重大事件。
 - 2026-12-03 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-02 15:10Z，Q1/Q4/Q7/Q8 回溯 24h；原始 54、入库 3 均低价值；剩余 525/1000）；网页搜索 7、抓取 7。无新重大事件；补录 JFrog HF Spaces 与 TrojanPony 后续、Mir2k 核查、GHSA 12-02 批量 11 个恶意 MCP npm 包（单一来源未提醒）；新增来源 StepSecurity/Adversa（trial）。无 proposed 的 Recipe proposal。Q1 再次零收益，下轮改写。
+- 2026-12-03 07:17 小时轮：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q4 自 12-02 22:00Z；剩余 507/1000）；原始 4 条（Q2 1 噪声、Q6 3 无关），intel 无新增。网页 1 次：仅见 Mir2k/JFrog/Pluto 等已收录事件的后续报道。无重大事件。
+- 2026-12-03 08:19 小时轮（已保存为例程脚本：从 keywords.json 读查询、triage.py 写 intel/seen，状态只存 since/轮换游标；旧的硬编码 known 正则状态已弃用）：X 6 次（ACC1/Q3/Q2/Q5/Q6/Q7 自 12-02 23:17Z；剩余 982/1000）；无新候选、无重大事件。
+- 2026-12-04 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-03 15:15Z，Q1/Q4/Q7/Q8 回溯 24h；原始 68、triage 入库 2；剩余 535/1000）；网页检索 12、抓取 3。新重大事件 MIOU 恶意 GitHub MCP 服务器（Apiiro 一手+THN，alerted=true，迟报 8 天）；TrojanPony/JFrog/Mir2k 后续；补录 CONMAN/SPAR 论文、ModelSieve、SkillTotal、GHSA 12-03 MCP 恶意包、DevGating 与阿里云 CLI（相关线索）。Q1 改写；新增来源 Apiiro（trial）。无 proposed 的 Recipe proposal。
