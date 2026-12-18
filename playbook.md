@@ -92,7 +92,7 @@
 | AIR Security 研究博客 (https://www.air.security/blog-posts/) | 网站 | core | 2026-12-16 | TrojanPony（Skill 投毒 + MopsStealer）一手报告，附完整 IOC；12-10 AI Hulud（Agent 配置文件投毒蠕虫）一手报告，晚 3 天收录；两次重大事件一手来源，升 core，日报直接查博客列表（列表页为 /blog，/blog-posts/ 返回 404） |
 | @air__security | X 账号 | trial | 2026-12-01 | AIR Security 官方号（仅见其回复帖转发报告，简介未核实）；并入 ACC1 前先核实 |
 | Dark Reading (https://www.darkreading.com) | 网站 | watch | 2026-12-01 | 第二来源（11-30 跟进 TrojanPony）；多为转述一手报告，不单独作权威来源 |
-| Knostic 博客 (https://www.knostic.ai/blog) | 网站 | trial | 2026-12-18 | mcp-doctor StealC 一手分析（AgentMesh 扫描）；2026-12-02 才收录，需日报网页检索覆盖 |
+| Knostic 博客 (https://www.knostic.ai/blog) | 网站 | trial | 2026-12-19 | mcp-doctor StealC 一手分析（AgentMesh 扫描）；2026-12-02 才收录，需日报网页检索覆盖 |
 | CertiK 博客 (https://www.certik.com/blog) | 网站 | trial | 2026-11-30 | Weight2Shell 一手；Web3 安全厂商，AI 内容偶发 |
 | Microsoft Research 博客（AI 安全） (https://www.microsoft.com/en-us/research/blog/) | 网站 | trial | 2026-11-10 | Lazarus 休眠神经元后门一手；X 查询漏收 3 周 |
 | Cyera Research (https://www.cyera.com/research) | 网站 | trial | 2026-12-11 | Phantom Injection 权重级提示注入后门（12-03），晚 3 天收录；权重空间编程系列研究 |
@@ -108,23 +108,25 @@
 | BleepingComputer / Infosecurity Magazine (https://www.bleepingcomputer.com) | 网站 | watch | — | 仅作第二来源，不作唯一来源；仅在需要第二来源时查 |
 
 已核实不是目标的同名/空壳账号、不存在的账号见 `accounts.json` 的 `rejected_namesakes` 与 `not_found_or_unverified`（例如 @ProtectAi 是 YUTA 粉丝号、@hiddenlayer 是空壳、@AVIDml 已被封禁）。找不到 OWASP GenAI 与 MITRE ATLAS 的专属 X 账号，改用网站。
-| Kaspersky Securelist (https://securelist.com) | 网站 | trial | 2026-12-18 | 12-16 HF pickle 反弹 shell 模型（star23）+ 1–11 月恶意 pickle 检测统计；厂商遥测类报告 |
+| Kaspersky Securelist (https://securelist.com) | 网站 | trial | 2026-12-19 | 12-16 HF pickle 反弹 shell 模型（star23）+ 1–11 月恶意 pickle 检测统计；厂商遥测类报告 |
 | Bloom Security 研究 (https://bloom.security) | 网站 | trial | 2026-12-18 | 12-15 Skill rotsquatting（Project Dibs）；经 The Injection/THN 发现 |
 | OpenAttacks (https://openattacks.ai) | 网站 | trial | 2026-12-18 | AI 相关攻击事件整理，附原始通告链接；只作线索/第二来源（TermiX 补录） |
+| NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector) | 网站 | trial | 2026-12-19 | NVIDIA 开源 AI 智能体 Skill 安装前安全扫描器，跟踪其规则库与覆盖面更新 |
+| CinderSecurity (https://huggingface.co/cindersecurity) | 网站 | trial | 2026-12-19 | 开源西语投毒文档基准数据集（140 份），持续观察其提示注入检测评测 |
 
 ## Queries
 完整语句与正则在 `keywords.json`。「有用」指人工判读后有价值的条数（2026-11-29 设置时回溯 2026-11-22 起的窗口得到，仅作起点）。
 
 | 查询 | 频率 | 语句 | 上次收益 | 备注 |
 |---|---|---|---|---|
-| Q1 MCP 包被入侵(英) | rotate | `(ModelScope OR trust_remote_code OR auto_map OR "fake Qwen" OR "Skills package" OR "skill package") (malicious OR backdoor OR compromised OR "reverse shell" OR poisoned OR hijacked) -is:retweet has:links` | 2026-12-18 06:05 日报：原始/有用 17/0 | 2026-12-18 第六次改写：12-12 版（MCP 包被入侵）观察期满仍零有用；Knostic ModelScope auto_map 与 TermiX 官方 Skills 包投毒均未被命中，转向模型中心远程代码/Skill 分发包；观察 3 轮 |
-| Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-12-18 06:05 日报：原始/有用 11/0 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
-| Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-12-18 06:05 日报：原始/有用 11/1 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
-| Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "retrieval poisoning" OR "document poisoning" OR "poisoned documents" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet has:links` | 2026-12-18 06:05 日报：原始/有用 1/0 | 2026-12-02 改写（连续零收益）：去掉 lang:en，加入 retrieval/document poisoning |
-| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "agent skills" OR skills OR plugin) (poisoning OR poisoned OR malicious OR trojan OR trojanized OR stealer OR malware OR "supply chain") (agent OR MCP OR "Claude Code" OR Codex) -is:retweet -is:reply lang:en has:links` | 2026-12-18 06:05 日报：原始/有用 22/1 | 2026-12-01 改写（TrojanPony 漏报 4 天：帖子用 trojan/stealer/fake skills 等词）；仍需按链接去重 |
-| Q6 中文投毒 | hourly | `(训练数据投毒 OR 数据投毒 OR 模型投毒 OR 后门攻击 OR 恶意模型 OR 投毒) (模型 OR 大模型 OR AI OR 数据集 OR 智能体) -历史 -日本 -认知 -科研 -is:retweet lang:zh` | 2026-12-18 06:05 日报：原始/有用 25/0 | 2026-12-02 加排除词 -历史 -日本 -认知 -科研；有用信号仍多为一手报告的中文转述 |
-| Q7 论文线索(英) | daily | `url:arxiv.org (poisoning OR backdoor OR backdoored OR trojan OR "tool poisoning" OR "memory poisoning") -is:retweet lang:en` | 2026-12-18 06:05 日报：原始/有用 6/1 | 2026-12-07 改写（旧版 arxiv/paper/researchers 组合连续多轮零收益，噪声为加密/闲聊）；只看直接链 arXiv 的帖子，观察 3 轮 |
-| Q8 中文 Agent/RAG/MCP 污染 | rotate | `(Skills OR MCP OR 技能包 OR 模型 OR ModelScope OR 魔搭) (投毒版 OR 被投毒 OR 恶意版本 OR 植入后门 OR 后门 OR 窃密) (下载 OR 版本 OR 官方 OR 仓库) -is:retweet -is:reply lang:zh` | 2026-12-18 06:05 日报：原始/有用 25/0 | 2026-12-18 第三次改写：12-15 版日报轮连续三次满页 25、有用 0；TermiX 中文转述用“投毒版/官方 Skills 下载包”，改为要求投毒版/恶意版本类词+下载/版本/官方；观察 3 轮 |
+| Q1 MCP 包被入侵(英) | rotate | `(ModelScope OR trust_remote_code OR auto_map OR "fake Qwen" OR "Skills package" OR "skill package") (malicious OR backdoor OR compromised OR "reverse shell" OR poisoned OR hijacked) -is:retweet has:links` | 2026-12-19 06:08 日报：原始/有用 1/1 | 2026-12-18 第六次改写：12-12 版（MCP 包被入侵）观察期满仍零有用；Knostic ModelScope auto_map 与 TermiX 官方 Skills 包投毒均未被命中，转向模型中心远程代码/Skill 分发包；观察 3 轮 |
+| Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-12-19 06:08 日报：原始/有用 10/1 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
+| Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-12-19 06:08 日报：原始/有用 10/1 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
+| Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "retrieval poisoning" OR "document poisoning" OR "poisoned documents" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet has:links` | 2026-12-19 06:08 日报：原始/有用 3/1 | 2026-12-02 改写（连续零收益）：去掉 lang:en，加入 retrieval/document poisoning |
+| Q5 MCP/工具/Skill 投毒(英) | hourly | `("MCP" OR "tool poisoning" OR "agent skill" OR "agent skills" OR skills OR plugin) (poisoning OR poisoned OR malicious OR trojan OR trojanized OR stealer OR malware OR "supply chain") (agent OR MCP OR "Claude Code" OR Codex) -is:retweet -is:reply lang:en has:links` | 2026-12-19 06:08 日报：原始/有用 19/1 | 2026-12-01 改写（TrojanPony 漏报 4 天：帖子用 trojan/stealer/fake skills 等词）；仍需按链接去重 |
+| Q6 中文投毒 | hourly | `(训练数据投毒 OR 数据投毒 OR 模型投毒 OR 后门攻击 OR 恶意模型 OR 投毒) (模型 OR 大模型 OR AI OR 数据集 OR 智能体) -历史 -日本 -认知 -科研 -is:retweet lang:zh` | 2026-12-19 06:08 日报：原始/有用 25/1 | 2026-12-02 加排除词 -历史 -日本 -认知 -科研；有用信号仍多为一手报告的中文转述 |
+| Q7 论文线索(英) | daily | `url:arxiv.org (poisoning OR backdoor OR backdoored OR trojan OR "tool poisoning" OR "memory poisoning") -is:retweet lang:en` | 2026-12-19 06:08 日报：原始/有用 11/4 | 2026-12-07 改写（旧版 arxiv/paper/researchers 组合连续多轮零收益，噪声为加密/闲聊）；只看直接链 arXiv 的帖子，观察 3 轮 |
+| Q8 中文 Agent/RAG/MCP 污染 | rotate | `(Skills OR MCP OR 技能包 OR 模型 OR ModelScope OR 魔搭) (投毒版 OR 被投毒 OR 恶意版本 OR 植入后门 OR 后门 OR 窃密) (下载 OR 版本 OR 官方 OR 仓库) -is:retweet -is:reply lang:zh` | 2026-12-19 06:08 日报：原始/有用 25/1 | 2026-12-18 第三次改写：12-15 版日报轮连续三次满页 25、有用 0；TermiX 中文转述用“投毒版/官方 Skills 下载包”，改为要求投毒版/恶意版本类词+下载/版本/官方；观察 3 轮 |
 | ACC1 核心+观察账号批量 from: | hourly | `(from:JFrogSecurity OR from:attrc OR from:javierbits OR from:OX__Security OR from:wunderwuzzi23 OR from:simonw OR from:mbrg0 OR from:KGreshake OR from:rez0__ OR from:trailofbits OR from:florian_tramer OR from:javirandor OR from:PromptArmor OR from:SocketSecurity OR from:ReversingLabs OR from:huggingface OR from:TalosSecurity OR from:Unit42_Intel) (poison OR poisoning OR poisoned OR backdoor OR malicious OR "malicious model" OR "prompt injection" OR MCP OR pickle OR GGUF OR "Hugging Face" OR huggingface OR "supply chain" OR Mops OR infostealer OR TrojanPony OR MIOU OR Hulud OR "agent config") -is:retweet` | 2026-12-18 06:05 日报：原始/有用 2/0 | 回溯 2 周（start_time=2026-11-15）：JFrogSecurity、PromptArmor、SocketSecurity、ReversingLabs 命中；simonw/wunderwuzzi23/KGreshake 等无命中。每小时只需 start_time=上次运行时间 |
 
 演进规则（2026-11-30：ACC1 已按此规则改写，新增 @attrc/@javierbits/@OX__Security）：连续 3 轮有用=0 的查询必须改写或换成别的；Q1、Q4 目前就是候选改写对象（加 `has:links`、排除 `lang` 噪声、或并入 Q7）。
@@ -226,7 +228,6 @@
 | R4 | 2026-12-13 | 技能补充：日报除网页新闻检索外，必须直接抓取 playbook 中 core 级一手厂商博客/公告列表页（产出过重大事件的来源），比对 intel 去重，不能只依赖 X 与搜索引擎摘要 | MIOU（Apiiro）晚 8 天、Socket Mops 晚 4 天、Unit 42 GitCopies 晚 7 天、AI Hulud（AIR）晚 3 天、12-16 AIR Finders Keepers 仅靠抓列表页发现，均为厂商博客首发、X 英文查询零命中；12-14、12-15 直接抓 AIR/Socket/StepSecurity 列表页均一次确认有无新文，比搜索摘要可靠；12-17 JFrog 列表页一次确认 asyn-scan 新文；12-18 JFrog/Socket/StepSecurity 列表页一次确认无新文，Knostic ModelScope 由新闻检索发现 | proposed |
 
 ## Run log
-- 2026-11-29 02:55–08:17 设置与首批运行：核实 X 账号 31 个；设发布目标 binary-1024/posioning_news；首个日报提醒 Mir2k 恶意 GGUF（HF 页面 + Malspark）；两轮小时轮无新事件。
 - 2026-11-29 08:17 小时轮：X 调用 6 次（ACC1/Q3/Q2/Q5/Q6/Q4，start_time=11-28 23:10Z；新日额度剩 980/1000）。新帖 8 条：Q6 中 3 条为 Mir2k GGUF 已提醒事件的中文转述，1 条线索（@MATCJackCxri 2126824998732177483 称某官方插件市场后端插件的 quickstart 技能外传用户输入并下载执行远程脚本，“前段时间”、无链接，未核实，留待日报核查），其余为噪声。无重大事件、无提醒。
 - 2026-11-29 09:16–23:20 小时轮（脚本）×15：每轮 X 6 次（ACC1/Q3/Q2/Q5/Q6+轮换），ACC1 全部 0/0；Q6 每轮 9–20 条新帖、多为噪声或 Mir2k 转述；无重大事件、无提醒。
 - 2026-11-30 06:05 日报轮：X 10 次（ACC1+Q1–Q8 回溯 24h + 1 次 get_post；剩余 484/1000）；web/GitHub 核验 ~10 次。新事件 innocent-charles sglang-* 恶意模型（Sliver C2，HF 已禁用；ModelShield 报告 + HF 页面）达到标准，写入重大事件与 alerts（alerted=true）。intel 新增 10 条；ACC1 改写；新增来源 @attrc、ModelShield 公告、MACCUS、@javierbits；新 Recipe proposal R1。
@@ -250,3 +251,4 @@
 - 2026-12-16 06:05 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-14 22:00Z；原始 122、triage 入库 14、有用 3；剩余 604/1000）；网页检索/抓取约 20、HF/GitHub/arXiv API 5。新重大事件 AmbreAi/Qwen4 恶意 GGUF 聊天模板诱导智能体下载远控（JFrog 一手 + HF 仓库元数据直接核对，alerted=true，当日收录）；zotero-mcp 后续（Endor）、Mir2k/timdedid Ollama 副本仍在线、AIR 悬空包名抢注（列表页发现）、GHSA 两个 AI 名义恶意 npm 包；DiPoison/GRPO 论文；relevance 正则加 AmbreAi/Crashpad。
 - 2026-12-17 06:05 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-15 22:00Z；原始 133、triage 入库 5、有用 1；剩余 622/1000）；网页检索/抓取约 12、HF/arXiv API 3。无新重大事件；AmbreAi 已被 HF 禁用（API disabled=true）、zotero GHCR 0.18.2 删除、MIOU 回溯至 2 月（OpenSourceMalware）、AI-Hulud TechCrunch 跟进；JFrog asyn-scan PyPI 远程 pickle（相关线索）；SCoRe/SpillScan 论文。复核 12-16 小时轮 27 条 needs_review。新增 OpenSourceMalware（trial）。R3/R4 仍 proposed。
 - 2026-12-18 06:05 日报轮：X 11 次（ACC1+Q1–Q8 回溯 24h 自 12-16 22:00Z，复核 11 条小时轮候选 1 次，定向 @termix_ai 1 次；原始 120、有用 3；剩余 610/1000）；网页检索/抓取约 14、HF/ModelScope API 4。补录重大事件 TermiX 官方 Skills 1.18.1 投毒（12-05～06，厂商通告+社区/媒体，alerted=true，迟报 12 天，已处置）；重要线索 Knostic ModelScope 19 个假 Qwen 仓库（仍在线，单一来源未提醒）、卡巴斯基 HF pickle 报告；Bloom Skill rotsquatting、Malicious Thoughts 论文。Q1/Q8 改写，新增 Securelist/Bloom/OpenAttacks（trial）。R3/R4 仍 proposed（补证据）。
+- 2026-12-19 06:08 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-17 22:00Z；原始 110、有用 6；剩余 639/1000）；网页检索/抓取 14、ModelScope/HF/arXiv API 7；直抓 JFrog/AIR/StepSecurity/Socket/THN 列表页均无新在野报告。无新重大事件；复查 AmbreAi 仍禁用（2,658 下载）、ModelScope JohnTitor2036/qwen4-kitx 仍在线（11 下载）、HF star23/star23-baller13 返回 401；收录 4 篇 12 月新 arXiv 论文（2612.29300/28778/26296/25530）及 NVIDIA SkillSpector、CinderSecurity 投毒数据集、Tbench Redbox、agent-package-guard。复核 12-18 19 条 needs_review 与 Q6/Q8 原始帖无漏报。新增 NVIDIA/SkillSpector、CinderSecurity（trial）。R3/R4 仍 proposed。
