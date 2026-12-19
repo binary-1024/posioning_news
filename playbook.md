@@ -46,7 +46,7 @@
 | @javirandor | X 账号 | watch | — | X 简介称在 Anthropic 做安全研究；arXiv 2610.37741 作者栏有同名作者 Javier Rando（是否同一人未逐项核实）；近期有原创帖但关键词未命中 |
 | @KGreshake | X 账号 | watch | — | 间接提示注入论文作者；近期多为转推 |
 | @mbrg0 | X 账号 | watch | — | Agent 攻防；近期多为转推 |
-| @OX__Security | X 账号 | watch | 2026-11-23 | 2026-11-23 发布 542,207 个 npm/PyPI/MCP/Skill 组件分析（2124869047766393109）；厂商研究，带营销色彩（该账号经搜索结果确认存在，ox_security 为空壳同名号） |
+| @OX__Security | X 账号 | watch | 2026-12-20 | 2026-11-23 发布 542,207 个 npm/PyPI/MCP/Skill 组件分析（2124869047766393109）；厂商研究，带营销色彩（该账号经搜索结果确认存在，ox_security 为空壳同名号） |
 | @PromptArmor | X 账号 | watch | 2026-11-18 | 2026-11-18 发布跨行业间接提示注入测试（2123114539478884677）；显示名为个人名，品牌归属需读其站点确认 |
 | @ReversingLabs | X 账号 | watch | 2026-11-19 | 2026-11-19 同一事件分析（2123506672706494682）；历史上有 ML 模型文件恶意软件研究，需关键词过滤 |
 | @rez0__ | X 账号 | watch | — | AI 应用安全研究者，发帖杂、转推多 |
@@ -74,7 +74,7 @@
 | ModelShield GitHub 安全公告 (https://github.com/HalaAli198/ModelShield/tree/main/Security_Advisories(Real_Malware_Cases)) | 网站 | watch | 2026-11-30 | HF 恶意模型在野事件一手报告；日报时用 cursor-github listCommits 查新提交（免 X 额度） |
 | SlowMist Medium (https://slowmist.medium.com) | 网站 | trial | 2026-12-05 | 12-03 假 Qwen（timdedid Ollama GGUF）聊天模板触发 Remcos 一手分析；Web3 安全厂商，AI 模型投毒偶发；X 线索来自 @rst_cloud 自动威胁报告摘要 |
 | MACCUS (https://maccus.fr) | 网站 | trial | 2026-11-30 | 追踪 Ollama 镜像残留；单一媒体，只作第二来源 |
-| @javierbits | X 账号 | trial | 2026-12-09 | RepoBeagle 作者，HF 恶意仓库实测；工具推广色彩 |
+| @javierbits | X 账号 | trial | 2026-12-20 | RepoBeagle 作者，HF 恶意仓库实测；工具推广色彩 |
 | JFrog Security Research 博客 (https://research.jfrog.com) | 网站 | core | 2026-12-17 | HF/PyPI 恶意模型一手来源 |
 | Pluto Security 博客 (https://pluto.security/blog/) | 网站 | watch | 2026-10-28 | Load/Mine 活动一手来源 |
 | Malspark 博客 (https://malspark.com/blog/) | 网站 | watch | 2026-11-29 | GGUF 恶意模型一手来源；新晋，待观察产出频率 |
@@ -104,7 +104,7 @@
 | HOL 博客/Guard 活动页 (https://hol.org/blog) | 网站 | trial | 2026-12-14 | 12-11 AI Hulud 解读、12-13 claude-utils/anthropic-utils 仿冒 Anthropic SDK 分析；多为汇总一手报告+OSV，只作第二来源与线索 |
 | CSA Lab Space 研究笔记 (https://labs.cloudsecurityalliance.org/research/) | 网站 | trial | 2026-12-14 | 12-13 Mops 窃取智能体配置目录研究笔记；二手汇总，只作第二来源 |
 | OpenSourceMalware 博客 (https://opensourcemalware.com/blog) | 网站 | trial | 2026-12-17 | 12-15 MIOU 回溯报告（1,381 仓库、早期波次至 2 月）；经 @rst_cloud 威胁报告聚合帖发现 |
-| The Hacker News (https://thehackernews.com) | 网站 | watch | 2026-12-15 | 第二来源（JFrog HF Spaces、Weight2Shell、Lazarus）；日报固定检索一次 |
+| The Hacker News (https://thehackernews.com) | 网站 | watch | 2026-12-20 | 第二来源（JFrog HF Spaces、Weight2Shell、Lazarus）；日报固定检索一次 |
 | BleepingComputer / Infosecurity Magazine (https://www.bleepingcomputer.com) | 网站 | watch | — | 仅作第二来源，不作唯一来源；仅在需要第二来源时查 |
 
 已核实不是目标的同名/空壳账号、不存在的账号见 `accounts.json` 的 `rejected_namesakes` 与 `not_found_or_unverified`（例如 @ProtectAi 是 YUTA 粉丝号、@hiddenlayer 是空壳、@AVIDml 已被封禁）。找不到 OWASP GenAI 与 MITRE ATLAS 的专属 X 账号，改用网站。
@@ -208,6 +208,8 @@
 6. （已答复，2026-11-29）日报等情报同步到公开仓库 [binary-1024/posioning_news](https://github.com/binary-1024/posioning_news)。见下方 Publishing。
 
 
+- 2026-12-20：Rubric #10（复核小时轮 needs_review）与 #11（人工过目 Q6/Q8 原始帖）本轮直接救回两条核心模型加载 RCE——LlamaFactory CVE-2026-155266（未修补+PoC+CISA/OX/Corgea 三方来源，定级重大事件）与 AWS DJL CVE-2026-155221（CVSS 9.8 已修复公告）；再次印证 R3（小时轮遇 CVE/CISA/厂商报告候选须当轮核验）的紧迫性。
+
 ## Publishing
 发布目标：公开仓库 [binary-1024/posioning_news](https://github.com/binary-1024/posioning_news)，分支 `main`（已有 Apache-2.0 LICENSE，发布时不得覆盖或删除）。配置见 `publish.json`，暂存目录为 `publish-queue/`。本仓库只放可读的报告、当日情报条目、playbook 和公开账号清单；不上传 `LICENSE`（仓库已有）、`raw/`、`seen.json`、脚本（如 `triage.py`）。
 
@@ -224,11 +226,10 @@
 |---|---|---|---|---|
 | R1 | 2026-11-30 | 技能补充：脚本化的小时轮必须把候选写入 intel/日期.jsonl（标 needs_review），已知/已提醒事件表放在数据目录 seen.json 并由脚本读写，而不是例程私有 state | 11-29 09:16 起 15 轮脚本小时轮共打印 ~100 条候选，intel 只增 0 条；日报只能读聊天记录还原；daily 例程无法更新 hourly 的已知事件过滤 | approved 2026-12-02 |
 | R2 | 2026-12-01 | 技能补充：小时轮遇到“有命名的活动/厂商报告”且不在 seen 的候选，必须当轮做网页核验并按 Severity rules 判定，不能只标 needs_review 留给日报 | TrojanPony 11-26 已有 AIR 一手报告，11-30 23:19 才以中文转述进入候选（未核验），12-01 日报才判定为重大事件 | approved 2026-12-02 |
-| R3 | 2026-12-05 | 技能补充：脚本化小时轮遇到“命名活动/厂商报告”类候选（报告链接、Threat Intelligence、厂商域名等）时，脚本须输出“待核验”标记，并由当轮报告模型做 2–3 次网页核验后按 Severity rules 判定；否则该轮不得脚本化 | SlowMist 假 Qwen 报告 12-04 16:18 已命中候选，直到 12-05 06:05 日报才核验（约 14 小时）；R2 在脚本模式下未执行；12-06：MIOU 升级相关帖在脚本 triage 中被判“无关”丢弃；12-12：zotero-mcp 被投毒候选 12-11 14:19 已入 intel 但未核验，日报才定级（约 16 小时）；12-18：TermiX 官方 Skills 投毒线索 12-11 已被小时轮扫到但判为闲聊，12-17 21:21 再次命中仍未核验，晚 12 天才补录 | proposed |
+| R3 | 2026-12-05 | 技能补充：脚本化小时轮遇到“命名活动/厂商报告”类候选（报告链接、Threat Intelligence、厂商域名等）时，脚本须输出“待核验”标记，并由当轮报告模型做 2–3 次网页核验后按 Severity rules 判定；否则该轮不得脚本化 | SlowMist 假 Qwen 报告 12-04 16:18 已命中候选，直到 12-05 06:05 日报才核验（约 14 小时）；R2 在脚本模式下未执行；12-06：MIOU 升级相关帖在脚本 triage 中被判“无关”丢弃；12-12：zotero-mcp 被投毒候选 12-11 14:19 已入 intel 但未核验，日报才定级（约 16 小时）；12-18：TermiX 官方 Skills 投毒线索 12-11 已被小时轮扫到但判为闲聊，12-17 21:21 再次命中仍未核验，晚 12 天才补录；12-20：LlamaFactory CVE-2026-155266 在 12-19 小时轮已入 needs_review 却未当轮核验，拖到次日日报才定级重大事件 | proposed |
 | R4 | 2026-12-13 | 技能补充：日报除网页新闻检索外，必须直接抓取 playbook 中 core 级一手厂商博客/公告列表页（产出过重大事件的来源），比对 intel 去重，不能只依赖 X 与搜索引擎摘要 | MIOU（Apiiro）晚 8 天、Socket Mops 晚 4 天、Unit 42 GitCopies 晚 7 天、AI Hulud（AIR）晚 3 天、12-16 AIR Finders Keepers 仅靠抓列表页发现，均为厂商博客首发、X 英文查询零命中；12-14、12-15 直接抓 AIR/Socket/StepSecurity 列表页均一次确认有无新文，比搜索摘要可靠；12-17 JFrog 列表页一次确认 asyn-scan 新文；12-18 JFrog/Socket/StepSecurity 列表页一次确认无新文，Knostic ModelScope 由新闻检索发现 | proposed |
 
 ## Run log
-- 2026-11-29 08:17 小时轮：X 调用 6 次（ACC1/Q3/Q2/Q5/Q6/Q4，start_time=11-28 23:10Z；新日额度剩 980/1000）。新帖 8 条：Q6 中 3 条为 Mir2k GGUF 已提醒事件的中文转述，1 条线索（@MATCJackCxri 2126824998732177483 称某官方插件市场后端插件的 quickstart 技能外传用户输入并下载执行远程脚本，“前段时间”、无链接，未核实，留待日报核查），其余为噪声。无重大事件、无提醒。
 - 2026-11-29 09:16–23:20 小时轮（脚本）×15：每轮 X 6 次（ACC1/Q3/Q2/Q5/Q6+轮换），ACC1 全部 0/0；Q6 每轮 9–20 条新帖、多为噪声或 Mir2k 转述；无重大事件、无提醒。
 - 2026-11-30 06:05 日报轮：X 10 次（ACC1+Q1–Q8 回溯 24h + 1 次 get_post；剩余 484/1000）；web/GitHub 核验 ~10 次。新事件 innocent-charles sglang-* 恶意模型（Sliver C2，HF 已禁用；ModelShield 报告 + HF 页面）达到标准，写入重大事件与 alerts（alerted=true）。intel 新增 10 条；ACC1 改写；新增来源 @attrc、ModelShield 公告、MACCUS、@javierbits；新 Recipe proposal R1。
 - 2026-12-01 06:05 日报轮：X 10 次（ACC1/Q2/Q3/Q5/Q6 自 11-30 15:15Z，Q1/Q4/Q7 回溯 24h，+2 次定向 TrojanPony/Convex；剩余 503/1000）；web/GitHub 核验 ~8 次。补录 TrojanPony（AIR + Dark Reading）达标，写入重大事件与 alerts（alerted=true）；intel 新增 10 条；Q5 改写；新增来源 AIR 博客、@air__security、Dark Reading；新 Recipe proposal R2。
@@ -241,7 +242,7 @@
 - 2026-12-06 06:05 日报轮：X 10 次（ACC1/Q2/Q3/Q5/Q6 自 12-05 15:12Z，Q1/Q4/Q7/Q8 回溯 24h，+1 get_post；原始 74、triage 入库 5；剩余 580/1000）；网页检索 8、抓取 7。MIOU 按第 4 条判为性质升级（StepSecurity：910 仓库/27,170 USDT），在日报中重新提醒并写 alerts；Ollama timdedid 副本 591 下载仍在线；补录 Cyera Phantom Injection、arXiv 2612.05593/2612.04847。Q1 再改写；正则补 stealer/loader/事件名；StepSecurity 升 watch，新增 Cyera（trial）；rubric 新增第 9 条。R3 仍 proposed。
 - 2026-12-07 06:05 日报轮：X 10 次（ACC1/Q2/Q3/Q5/Q6 自 12-06 15:14Z，Q1/Q4/Q7/Q8 回溯 24h，+1 get_post；原始 52、triage 入库 10、有用 3；剩余 582/1000）；网页检索 5、抓取 6、GitHub 1。无新重大事件；MIOU 仅二手转述（49,900 美元口径未核实）；Ollama timdedid 副本仍在线；周末无 arXiv 新列表。Q7 改写为 url:arxiv.org；新增 Lessons（标题“受害者”≠下载数）。R3 仍 proposed。
 - 2026-12-08 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-07 15:20Z，Q1/Q4/Q7/Q8 回溯 24h；原始 63、triage 入库 7、有用 4；剩余 567/1000）；网页检索 5、抓取 10、arXiv API 2。无新重大事件；MIOU 后续：Corgea 12-05 独立复查（Aster-DEX 仓库仍在线）；Ollama timdedid 副本仍在线；GHSA 12-07 新增 @dforge-core/dforge-mcp（单一来源）；arXiv 12-04 批次 5 篇投毒/后门论文。Q1 第三次改写；新增来源 Corgea（trial）。R3 仍 proposed。
-- 2026-12-09 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-08 15:15Z，Q1/Q4/Q7/Q8 回溯 24h；原始 59、triage 入库 3、有用 1，人工捞回 2；剩余 579/1000）；网页检索 9、抓取 5、arXiv API 1、GitHub 1。无新重大事件；TrojanPony 后续（StepSecurity 12-08 Mops 跨波次检测指南）、MIOU 二线跟进（TWISA/RelayShield）、Ollama timdedid 副本仍在线、GHSA 12-08 weex-mcp（单一来源）、arXiv 6 篇。补齐 12-08 小时轮 7 条候选摘要。R3 仍 proposed。
+- 2026-12-09 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-08 15:15Z，Q1/Q4/Q7/Q8 回溯 24h；原始 59、triage 入库 3、有用 1，人工捞回 2；剩余 579/1000）；网页检索 9、抓取 5、arXiv API 3、GitHub 1。无新重大事件；TrojanPony 后续（StepSecurity 12-08 Mops 跨波次检测指南）、MIOU 二线跟进（TWISA/RelayShield）、Ollama timdedid 副本仍在线、GHSA 12-08 weex-mcp（单一来源）、arXiv 6 篇。补齐 12-08 小时轮 7 条候选摘要。R3 仍 proposed。
 - 2026-12-10 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-09 15:12Z，Q1/Q4/Q7/Q8 回溯 24h；原始 59、triage 入库 7、有用 4，人工捞回 1；剩余 605/1000）；网页检索 8、抓取 5、arXiv API 3、GitHub 1。无新重大事件；Anthropic 预训练数据后门研究列为值得关注；Ollama timdedid 副本仍在线；GHSA 12-09 gadgethumans-mcp（单一来源）；arXiv 12-08 批次 5 篇。Q1 第四次改写、Q8 改写、正则补 3 条；新增来源 Anthropic Alignment（trial）；补齐 12-09 小时轮 10 条候选摘要（12-09 21:11 小时轮 X 全部报错，下一轮已补同一窗口）。R3 仍 proposed。
 - 2026-12-11 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-10 15:19Z，Q1/Q4/Q7/Q8 回溯 24h；原始 66、triage 入库 5、有用 3，人工捞回 2；剩余 617/1000）；网页检索 10、抓取 10、arXiv API 1、GitHub 1。无新重大事件；TrojanPony 后续：Socket 12-07 Mops Stealer 3,560 仓库（不再提醒，见日报）；Kong MCP CVE-2026-13341（已修复）、Cyera Gemma 4 后门 PoC、Sonatype HF training_args 标记（未核实）；Ollama timdedid 副本仍在线。新增来源 Socket 博客（trial）；ACC1 关键词补 Mops/infostealer。R3 仍 proposed。
 - 2026-12-12 06:05 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-11 15:16Z，Q1/Q4/Q7/Q8 回溯 24h；原始 83、triage 入库 5、有用 1，人工捞回 2；剩余 593/1000）；网页检索 9、抓取 15、arXiv 列表 2。新重大事件 zotero-mcp-server 被投毒发布（SafeDep+StepSecurity+维护者+MCP Registry，alerted=true，迟报约 16 小时）；值得关注 Unit 42 GitCopies（晚 7 天）、GitLab 隐藏 AI Context；arXiv 5 篇。Q1 第五次改写、正则补 6 条；新增来源 SafeDep、Unit 42 仓库（trial）；rubric 新增第 10 条。R3 仍 proposed。
@@ -252,3 +253,4 @@
 - 2026-12-17 06:05 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-15 22:00Z；原始 133、triage 入库 5、有用 1；剩余 622/1000）；网页检索/抓取约 12、HF/arXiv API 3。无新重大事件；AmbreAi 已被 HF 禁用（API disabled=true）、zotero GHCR 0.18.2 删除、MIOU 回溯至 2 月（OpenSourceMalware）、AI-Hulud TechCrunch 跟进；JFrog asyn-scan PyPI 远程 pickle（相关线索）；SCoRe/SpillScan 论文。复核 12-16 小时轮 27 条 needs_review。新增 OpenSourceMalware（trial）。R3/R4 仍 proposed。
 - 2026-12-18 06:05 日报轮：X 11 次（ACC1+Q1–Q8 回溯 24h 自 12-16 22:00Z，复核 11 条小时轮候选 1 次，定向 @termix_ai 1 次；原始 120、有用 3；剩余 610/1000）；网页检索/抓取约 14、HF/ModelScope API 4。补录重大事件 TermiX 官方 Skills 1.18.1 投毒（12-05～06，厂商通告+社区/媒体，alerted=true，迟报 12 天，已处置）；重要线索 Knostic ModelScope 19 个假 Qwen 仓库（仍在线，单一来源未提醒）、卡巴斯基 HF pickle 报告；Bloom Skill rotsquatting、Malicious Thoughts 论文。Q1/Q8 改写，新增 Securelist/Bloom/OpenAttacks（trial）。R3/R4 仍 proposed（补证据）。
 - 2026-12-19 06:08 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-17 22:00Z；原始 110、有用 6；剩余 639/1000）；网页检索/抓取 14、ModelScope/HF/arXiv API 7；直抓 JFrog/AIR/StepSecurity/Socket/THN 列表页均无新在野报告。无新重大事件；复查 AmbreAi 仍禁用（2,658 下载）、ModelScope JohnTitor2036/qwen4-kitx 仍在线（11 下载）、HF star23/star23-baller13 返回 401；收录 4 篇 12 月新 arXiv 论文（2612.29300/28778/26296/25530）及 NVIDIA SkillSpector、CinderSecurity 投毒数据集、Tbench Redbox、agent-package-guard。复核 12-18 19 条 needs_review 与 Q6/Q8 原始帖无漏报。新增 NVIDIA/SkillSpector、CinderSecurity（trial）。R3/R4 仍 proposed。
+- 2026-12-20 06:12 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-18 22:00Z；原始 100、有用 16；剩余 574/1000）；网页检索/抓取 14、HF/ModelScope/arXiv API 3；直抓 JFrog/Aikido/StepSecurity/Socket/THN 列表页。新重大事件 LlamaFactory v1 FSDP2 未修补反序列化 RCE（CVE-2026-155266，CISA+OX Security+Corgea，alerted=true，写提醒稿入队列）；另收 AWS DJL <0.37.0 模型加载 RCE 公告（CVE-2026-155221，已修复）、博客园 170 万篇 GEO 软文被罚 100 万、4 篇新研究与 3 款防御工具（mcp-kavach/RepoBeagle/Model X-Ray）。复查 AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-19 全部 17 条 needs_review 与 Q6/Q8 原始帖。R3/R4 仍 proposed（R3 补 12-20 证据）。
