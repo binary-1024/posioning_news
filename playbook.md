@@ -38,7 +38,7 @@
 
 | 来源 | 类型 | 级别 | 上次有用日期 | 备注 |
 |---|---|---|---|---|
-| @JFrogSecurity | X 账号 | core | 2026-12-22 | 发布 ARTEX 代理在 Hugging Face 上投放恶意模型的调查（2125250588283744408）；模型仓库恶意软件一手来源 |
+| @JFrogSecurity | X 账号 | core | 2026-12-23 | 发布 ARTEX 代理在 Hugging Face 上投放恶意模型的调查（2125250588283744408）；模型仓库恶意软件一手来源 |
 | @attrc | X 账号 | watch | 2026-11-30 | Andrew Case（Volatility/Volexity），ModelShield 合著者；2026-11-30 首发 innocent-charles sglang 恶意模型事件（2127137896079532423） |
 | @wunderwuzzi23 | X 账号 | core | — | Agent 提示注入、记忆投毒一手研究者；近两周关键词帖无命中，保留观察 |
 | @florian_tramer | X 账号 | watch | — | 投毒/对抗 ML 学者；近期帖子多为闲谈，留作论文线索 |
@@ -71,11 +71,11 @@
 | @Unit42_Intel | X 账号 | trial | — | 近两周命中的均为通用恶意软件/供应链，与投毒关联弱 |
 | @zicokolter | X 账号 | trial | — | 学者，近期多为转推 |
 | arXiv cs.CR / cs.LG 检索（poison*、backdoor、trojan 关键词） (https://arxiv.org/list/cs.CR/new) | 网站 | core | 2026-12-23 | 2026-12-02 API 返回 403，改读列表页（webFetch）再用网页检索取 id； 每日跑一次，用 API：export.arxiv.org/api/query?search_query=all:poisoning+OR+all:backdoor&sortBy=submittedDate&sortOrder=descending&max_results=15；周末无新提交；论文只进日报，不即时提醒；X 上论文转述必须回溯到 arXiv 原文 |
-| ModelShield GitHub 安全公告 (https://github.com/HalaAli198/ModelShield/tree/main/Security_Advisories(Real_Malware_Cases)) | 网站 | watch | 2026-11-30 | HF 恶意模型在野事件一手报告；日报时用 cursor-github listCommits 查新提交（免 X 额度） |
+| ModelShield GitHub 安全公告 (https://github.com/HalaAli198/ModelShield/tree/main/Security_Advisories(Real_Malware_Cases)) | 网站 | watch | 2026-12-22 | HF 恶意模型在野事件一手报告；日报时用 cursor-github listCommits 查新提交（免 X 额度） |
 | SlowMist Medium (https://slowmist.medium.com) | 网站 | trial | 2026-12-05 | 12-03 假 Qwen（timdedid Ollama GGUF）聊天模板触发 Remcos 一手分析；Web3 安全厂商，AI 模型投毒偶发；X 线索来自 @rst_cloud 自动威胁报告摘要 |
 | MACCUS (https://maccus.fr) | 网站 | trial | 2026-11-30 | 追踪 Ollama 镜像残留；单一媒体，只作第二来源 |
 | @javierbits | X 账号 | trial | 2026-12-22 | RepoBeagle 作者，HF 恶意仓库实测；工具推广色彩 |
-| JFrog Security Research 博客 (https://research.jfrog.com) | 网站 | core | 2026-12-22 | HF/PyPI 恶意模型一手来源 |
+| JFrog Security Research 博客 (https://research.jfrog.com) | 网站 | core | 2026-12-23 | HF/PyPI 恶意模型一手来源 |
 | Pluto Security 博客 (https://pluto.security/blog/) | 网站 | watch | 2026-10-28 | Load/Mine 活动一手来源 |
 | Malspark 博客 (https://malspark.com/blog/) | 网站 | watch | 2026-11-29 | GGUF 恶意模型一手来源；新晋，待观察产出频率 |
 | ZDI 已发布 advisory (https://www.zerodayinitiative.com/advisories/published/) | 网站 | watch | 2026-11-24 | PyTorch/DeepSpeed 等模型加载 RCE |
@@ -205,6 +205,8 @@
 
 - 2026-12-23：PyMilvus 3.0.6 官方 PyPI 投毒（330 万月下载，CI 机器人账号 sre-ci-robot 直推 master，瞄准云与 Claude Code/Codex 等 AI 工具凭据）在 12-22 下午小时轮已由 ACC1 抓到 @JFrogSecurity 与 @SocketSecurity 警报但未当轮核验，再次印证 R3；直抓 JFrog/Socket/SafeDep/StepSecurity 列表页一次完成五方交叉验证并发现 Open Interpreter CI 窃密线索，再次印证 R4。另 AIR 博客 12-23 返回 500，抓取失败时须在日志写明而非静默忽略。
 
+- 2026-12-23：Kevin 采纳 R3、R4，已更新技能 self-evolving-poison-intel、triage.py 及两个例程：小时轮脚本对命名活动/CVE/厂商报告候选输出 `[VERIFY_NOW]`（`verify_now: true`）并由当轮报告模型做 2–3 次网页核验定级；日报固定直抓 playbook 中 core 级一手厂商博客/公告列表页并与 intel 去重。
+
 ## Open questions
 1. 是否需要把「Agent 框架/依赖包供应链」（如微软 agent-framework PyPI 事件）算进范围？目前只作边缘线索。（需 Kevin 确认）
 2. HF 官方是否有可抓取的安全公告页/RSS？（部分已答：仓库页面本身会显示禁用状态，可作平台信号；正式公告页仍未找到）
@@ -232,8 +234,8 @@
 |---|---|---|---|---|
 | R1 | 2026-11-30 | 技能补充：脚本化的小时轮必须把候选写入 intel/日期.jsonl（标 needs_review），已知/已提醒事件表放在数据目录 seen.json 并由脚本读写，而不是例程私有 state | 11-29 09:16 起 15 轮脚本小时轮共打印 ~100 条候选，intel 只增 0 条；日报只能读聊天记录还原；daily 例程无法更新 hourly 的已知事件过滤 | approved 2026-12-02 |
 | R2 | 2026-12-01 | 技能补充：小时轮遇到“有命名的活动/厂商报告”且不在 seen 的候选，必须当轮做网页核验并按 Severity rules 判定，不能只标 needs_review 留给日报 | TrojanPony 11-26 已有 AIR 一手报告，11-30 23:19 才以中文转述进入候选（未核验），12-01 日报才判定为重大事件 | approved 2026-12-02 |
-| R3 | 2026-12-05 | 技能补充：脚本化小时轮遇到“命名活动/厂商报告”类候选（报告链接、Threat Intelligence、厂商域名等）时，脚本须输出“待核验”标记，并由当轮报告模型做 2–3 次网页核验后按 Severity rules 判定；否则该轮不得脚本化 | SlowMist 假 Qwen 报告 12-04 16:18 已命中候选，直到 12-05 06:05 日报才核验（约 14 小时）；R2 在脚本模式下未执行；12-06：MIOU 升级相关帖在脚本 triage 中被判“无关”丢弃；12-12：zotero-mcp 被投毒候选 12-11 14:19 已入 intel 但未核验，日报才定级（约 16 小时）；12-18：TermiX 官方 Skills 投毒线索 12-11 已被小时轮扫到但判为闲聊，12-17 21:21 再次命中仍未核验，晚 12 天才补录；12-20：LlamaFactory CVE-2026-155266 在 12-19 小时轮已入 needs_review 却未当轮核验，拖到次日日报才定级重大事件；12-22：LeaderboardCoup 在 12-21 22:26 小时轮已入 needs_review（带 JFrog 报告链接），未当轮核验，12-22 日报才定级重大事件，过去 24h 无即时提醒 ；12-23：PyMilvus 3.0.6 官方 PyPI 投毒在 12-22 16:45–17:19 UTC+8 小时轮已被 ACC1 命中（@JFrogSecurity/@SocketSecurity），未当轮核验，拖到 12-23 日报才定级重大事件 | proposed |
-| R4 | 2026-12-13 | 技能补充：日报除网页新闻检索外，必须直接抓取 playbook 中 core 级一手厂商博客/公告列表页（产出过重大事件的来源），比对 intel 去重，不能只依赖 X 与搜索引擎摘要 | MIOU（Apiiro）晚 8 天、Socket Mops 晚 4 天、Unit 42 GitCopies 晚 7 天、AI Hulud（AIR）晚 3 天、12-16 AIR Finders Keepers 仅靠抓列表页发现，均为厂商博客首发、X 英文查询零命中；12-14、12-15 直接抓 AIR/Socket/StepSecurity 列表页均一次确认有无新文，比搜索摘要可靠；12-17 JFrog 列表页一次确认 asyn-scan 新文；12-18 JFrog/Socket/StepSecurity 列表页一次确认无新文，Knostic ModelScope 由新闻检索发现；12-22 直抓 AIR 列表页发现 12-21 Poisoned Pair 研究 PoC，JFrog 列表页确认 LeaderboardCoup 为首条 ；12-23 直抓 JFrog/Socket/SafeDep/StepSecurity 列表页一次完成 PyMilvus 3.0.6 五方交叉核验并发现 Open Interpreter CI 窃密事件 | proposed |
+| R3 | 2026-12-05 | 技能补充：脚本化小时轮遇到“命名活动/厂商报告”类候选（报告链接、Threat Intelligence、厂商域名等）时，脚本须输出“待核验”标记，并由当轮报告模型做 2–3 次网页核验后按 Severity rules 判定；否则该轮不得脚本化 | SlowMist 假 Qwen 报告 12-04 16:18 已命中候选，直到 12-05 06:05 日报才核验（约 14 小时）；R2 在脚本模式下未执行；12-06：MIOU 升级相关帖在脚本 triage 中被判“无关”丢弃；12-12：zotero-mcp 被投毒候选 12-11 14:19 已入 intel 但未核验，日报才定级（约 16 小时）；12-18：TermiX 官方 Skills 投毒线索 12-11 已被小时轮扫到但判为闲聊，12-17 21:21 再次命中仍未核验，晚 12 天才补录；12-20：LlamaFactory CVE-2026-155266 在 12-19 小时轮已入 needs_review 却未当轮核验，拖到次日日报才定级重大事件；12-22：LeaderboardCoup 在 12-21 22:26 小时轮已入 needs_review（带 JFrog 报告链接），未当轮核验，12-22 日报才定级重大事件，过去 24h 无即时提醒 ；12-23：PyMilvus 3.0.6 官方 PyPI 投毒在 12-22 16:45–17:19 UTC+8 小时轮已被 ACC1 命中（@JFrogSecurity/@SocketSecurity），未当轮核验，拖到 12-23 日报才定级重大事件 | approved 2026-12-23 |
+| R4 | 2026-12-13 | 技能补充：日报除网页新闻检索外，必须直接抓取 playbook 中 core 级一手厂商博客/公告列表页（产出过重大事件的来源），比对 intel 去重，不能只依赖 X 与搜索引擎摘要 | MIOU（Apiiro）晚 8 天、Socket Mops 晚 4 天、Unit 42 GitCopies 晚 7 天、AI Hulud（AIR）晚 3 天、12-16 AIR Finders Keepers 仅靠抓列表页发现，均为厂商博客首发、X 英文查询零命中；12-14、12-15 直接抓 AIR/Socket/StepSecurity 列表页均一次确认有无新文，比搜索摘要可靠；12-17 JFrog 列表页一次确认 asyn-scan 新文；12-18 JFrog/Socket/StepSecurity 列表页一次确认无新文，Knostic ModelScope 由新闻检索发现；12-22 直抓 AIR 列表页发现 12-21 Poisoned Pair 研究 PoC，JFrog 列表页确认 LeaderboardCoup 为首条 ；12-23 直抓 JFrog/Socket/SafeDep/StepSecurity 列表页一次完成 PyMilvus 3.0.6 五方交叉核验并发现 Open Interpreter CI 窃密事件 | approved 2026-12-23 |
 
 ## Run log
 - （已压缩）2026-11-29 至 2026-12-04 的 8 条早期记录：搭建流程、R1/R2 提出并获采纳、多次厂商博客首发漏报。
@@ -252,3 +254,4 @@
 - 2026-12-21 06:05 日报轮：X 9 次（ACC1+Q1–Q8 回溯 24h 自 12-19 22:00Z；原始 99、triage 保留 5、新增有用 0；剩余约 570/1000）；网页检索 8、页面/API 抓取约 15；直抓 JFrog/AIR/StepSecurity/Socket/SafeDep/THN 列表页。无新重大事件；复查 LlamaFactory CVE-2026-155266 仍未修补（Ostorlab 12-20、main 分支 fsdp2.py 仍无 weights_only）、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-20 全部 13 条 needs_review 与 Q6/Q8 原始帖，核验出 GitHub Issue 假修复（BleepingComputer 12-19）与 SafeDep fork PR 窃密两条相关线索；新增 Truthful AI Poisonless Poisoning（12-17）与 GitLab Skill Analyzer。Q1/Q4 本轮原始 0。R3/R4 仍 proposed。
 - 2026-12-22 06:05 日报轮：X 15 次（小时轮 ACC1+Q3+Q2+Q5+Q6+Q8 自 12-21 15:22Z 6 次；日报回溯 ACC1+Q1–Q8 自 12-20 22:00Z 9 次；原始 206、triage 保留 19；剩余 543/1000）；网页检索 8、页面/API 抓取约 20；直抓 JFrog/AIR/StepSecurity/Socket/SafeDep/Aikido/THN 列表页。新重大事件 LeaderboardCoup（JFrog 12-21，skills.sh 恶意 Skill 刷榜投递 Windows 窃密木马；JFrog+SafeDep+THN+Corgea），12-21 小时轮仅入 needs_review 未提醒，本轮定级但未写 alerted_ids、未写提醒稿。复查 LlamaFactory 仍未修复（0.9.5、fsdp2.py 无 weights_only）、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 36 条 needs_review 与 Q6/Q8 原始帖；新增 AIR Poisoned Pair PoC、arXiv:2612.30024。relevance 正则补 LeaderboardCoup/skills.sh/dxgibudget。R3/R4 仍 proposed（均补 12-22 证据）。
 - 2026-12-23 06:15 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-22 15:21Z，Q1/Q4/Q7/Q8 回溯 24h；原始 85、去重后新增 83；剩余 582/1000）；网页检索 5、页面/API 抓取 18；直抓 JFrog/Socket/SafeDep/StepSecurity/THN/arXiv cs.CR 列表页（AIR 500 暂不可达）。新重大事件 PyMilvus 3.0.6 官方 PyPI 投毒（OX+JFrog+StepSecurity+SafeDep+Socket 五方确认，alerted_ids 已登记）；LeaderboardCoup 后续（Vercel 通告全面移除 surge.sh、Surge.sh 关停涉事域名、StepSecurity/Snyk 跟进）；复查 LlamaFactory fsdp2.py 仍未修复、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-22 全部 177 条 needs_review 与 Q6/Q8 原始帖；收录 FastMCP GHSA-c2xp-w798-5c6j（已修复）、Open Interpreter CI（边缘线索）、Uber 红队权重后门、METR 评估及 arXiv 3 篇（2612.32876/33203/31553）。relevance 正则补 pymilvus/FastMCP。R3/R4 仍 proposed（补 12-23 证据）。
+- 2026-12-24 06:08 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-23 15:00Z，Q1/Q4/Q7/Q8 回溯 24h；未见新帖 96、筛选 52；剩余 551/1000）；网页检索 8、页面/API 抓取 23；直抓 JFrog/AIR/Socket/SafeDep/StepSecurity/OX/THN/arXiv cs.CR+cs.LG 列表页（全部可达）及 ModelShield/Unit42 GitHub 提交。过去 24h 已提醒事件 JFrog Hugging Face 40+ 恶意 LoRA 仓（12-23 23:25 UTC+8）复查：reyaelora7976 仍禁用，introvoyz041/lora-pkl-69ff55 仍在线（108 次下载）。通过 ModelShield 提交新发现并定级重大事件 hands0mSam/zz-tiny-gpt2-r1~r3（Pickle RCE + auto_map 双路径投放持久化 C2 后门，HF 已禁用、r3 下载 37 次，已登记 alerted_ids）。跟进 PyMilvus（Semgrep/Aikido/CSA/Upwind/Uptycs 复核与规则）、LeaderboardCoup（规模升至约 10,000 个恶意 Skill）；复查 LlamaFactory fsdp2.py 仍未修复、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-23 全部 96 条 review/verify_now 与 Q6/Q8 原始帖；收录 DeepMind 实时监督 Agent、NVIDIA SkillSpector、Snyk Agent Scan、OWASP AIVSS v1.0 及 arXiv 6 篇（2612.37432/36131/36512/36208/37313/01780）。relevance 正则补 reyaelora7976/introvoyz041/fal-lora/hands0mSam/zz-tiny-gpt2/pymilvus/FastMCP。R1–R4 均已 approved，当前无 proposed 提案。
