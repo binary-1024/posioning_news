@@ -38,7 +38,7 @@
 
 | 来源 | 类型 | 级别 | 上次有用日期 | 备注 |
 |---|---|---|---|---|
-| @JFrogSecurity | X 账号 | core | 2026-12-23 | 发布 ARTEX 代理在 Hugging Face 上投放恶意模型的调查（2125250588283744408）；模型仓库恶意软件一手来源 |
+| @JFrogSecurity | X 账号 | core | 2026-12-24 | 发布 ARTEX 代理在 Hugging Face 上投放恶意模型的调查（2125250588283744408）；模型仓库恶意软件一手来源 |
 | @attrc | X 账号 | watch | 2026-11-30 | Andrew Case（Volatility/Volexity），ModelShield 合著者；2026-11-30 首发 innocent-charles sglang 恶意模型事件（2127137896079532423） |
 | @wunderwuzzi23 | X 账号 | core | — | Agent 提示注入、记忆投毒一手研究者；近两周关键词帖无命中，保留观察 |
 | @florian_tramer | X 账号 | watch | — | 投毒/对抗 ML 学者；近期帖子多为闲谈，留作论文线索 |
@@ -113,6 +113,7 @@
 | OpenAttacks (https://openattacks.ai) | 网站 | trial | 2026-12-18 | AI 相关攻击事件整理，附原始通告链接；只作线索/第二来源（TermiX 补录） |
 | NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector) | 网站 | trial | 2026-12-19 | NVIDIA 开源 AI 智能体 Skill 安装前安全扫描器，跟踪其规则库与覆盖面更新 |
 | CinderSecurity (https://huggingface.co/cindersecurity) | 网站 | trial | 2026-12-19 | 开源西语投毒文档基准数据集（140 份），持续观察其提示注入检测评测 |
+| Cisco Blogs AI (https://blogs.cisco.com/ai) | 网站 | trial | 2026-12-25 | 12-23 发布 Project Quarry 扩展至检测 AI Agent 运行时记忆投毒；持续观察其 Agent 运行时安全研究 |
 
 ## Queries
 完整语句与正则在 `keywords.json`。「有用」指人工判读后有价值的条数（2026-11-29 设置时回溯 2026-11-22 起的窗口得到，仅作起点）。
@@ -255,3 +256,4 @@
 - 2026-12-22 06:05 日报轮：X 15 次（小时轮 ACC1+Q3+Q2+Q5+Q6+Q8 自 12-21 15:22Z 6 次；日报回溯 ACC1+Q1–Q8 自 12-20 22:00Z 9 次；原始 206、triage 保留 19；剩余 543/1000）；网页检索 8、页面/API 抓取约 20；直抓 JFrog/AIR/StepSecurity/Socket/SafeDep/Aikido/THN 列表页。新重大事件 LeaderboardCoup（JFrog 12-21，skills.sh 恶意 Skill 刷榜投递 Windows 窃密木马；JFrog+SafeDep+THN+Corgea），12-21 小时轮仅入 needs_review 未提醒，本轮定级但未写 alerted_ids、未写提醒稿。复查 LlamaFactory 仍未修复（0.9.5、fsdp2.py 无 weights_only）、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 36 条 needs_review 与 Q6/Q8 原始帖；新增 AIR Poisoned Pair PoC、arXiv:2612.30024。relevance 正则补 LeaderboardCoup/skills.sh/dxgibudget。R3/R4 仍 proposed（均补 12-22 证据）。
 - 2026-12-23 06:15 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-22 15:21Z，Q1/Q4/Q7/Q8 回溯 24h；原始 85、去重后新增 83；剩余 582/1000）；网页检索 5、页面/API 抓取 18；直抓 JFrog/Socket/SafeDep/StepSecurity/THN/arXiv cs.CR 列表页（AIR 500 暂不可达）。新重大事件 PyMilvus 3.0.6 官方 PyPI 投毒（OX+JFrog+StepSecurity+SafeDep+Socket 五方确认，alerted_ids 已登记）；LeaderboardCoup 后续（Vercel 通告全面移除 surge.sh、Surge.sh 关停涉事域名、StepSecurity/Snyk 跟进）；复查 LlamaFactory fsdp2.py 仍未修复、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-22 全部 177 条 needs_review 与 Q6/Q8 原始帖；收录 FastMCP GHSA-c2xp-w798-5c6j（已修复）、Open Interpreter CI（边缘线索）、Uber 红队权重后门、METR 评估及 arXiv 3 篇（2612.32876/33203/31553）。relevance 正则补 pymilvus/FastMCP。R3/R4 仍 proposed（补 12-23 证据）。
 - 2026-12-24 06:08 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-23 15:00Z，Q1/Q4/Q7/Q8 回溯 24h；未见新帖 96、筛选 52；剩余 551/1000）；网页检索 8、页面/API 抓取 23；直抓 JFrog/AIR/Socket/SafeDep/StepSecurity/OX/THN/arXiv cs.CR+cs.LG 列表页（全部可达）及 ModelShield/Unit42 GitHub 提交。过去 24h 已提醒事件 JFrog Hugging Face 40+ 恶意 LoRA 仓（12-23 23:25 UTC+8）复查：reyaelora7976 仍禁用，introvoyz041/lora-pkl-69ff55 仍在线（108 次下载）。通过 ModelShield 提交新发现并定级重大事件 hands0mSam/zz-tiny-gpt2-r1~r3（Pickle RCE + auto_map 双路径投放持久化 C2 后门，HF 已禁用、r3 下载 37 次，已登记 alerted_ids）。跟进 PyMilvus（Semgrep/Aikido/CSA/Upwind/Uptycs 复核与规则）、LeaderboardCoup（规模升至约 10,000 个恶意 Skill）；复查 LlamaFactory fsdp2.py 仍未修复、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-23 全部 96 条 review/verify_now 与 Q6/Q8 原始帖；收录 DeepMind 实时监督 Agent、NVIDIA SkillSpector、Snyk Agent Scan、OWASP AIVSS v1.0 及 arXiv 6 篇（2612.37432/36131/36512/36208/37313/01780）。relevance 正则补 reyaelora7976/introvoyz041/fal-lora/hands0mSam/zz-tiny-gpt2/pymilvus/FastMCP。R1–R4 均已 approved，当前无 proposed 提案。
+- 2026-12-25 06:08 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-24 14:00Z，Q1/Q4/Q7/Q8 回溯 24h；未见新帖 94；剩余 541/1000）；网页检索 9、页面/API 抓取 25；直抓 core 级 JFrog（/post/，最新 12-23）与 AIR（/blog，最新 12-21）及 Socket/SafeDep/StepSecurity RSS/OX/THN/arXiv cs.CR+cs.LG（均可达），Unit42 GitHub API 403 限流改走 Atom 200（无投毒新 IOC），ModelShield Atom 无新报告。过去 24h 无新增重大事件；跟进 LeaderboardCoup（JFrog 12-24 通报活动暂歇且 C2 停解析、VentureBeat 实测 skills.sh 5 小时审核滞后 + Vercel 公告、Hermes Agent v1.1.0 切断 skills.sh/ClawHub 并启用撤销清单）；复查 introvoyz041/lora-pkl-69ff55 仍在线且下载增至 138（+30），reyaelora7976/zz-tiny-gpt2-r3/AmbreAi 仍禁用，LlamaFactory fsdp2.py 仍未修补，ModelScope qwen4-kitx 仍在线（11）。复核 12-24 全部 64 条小时轮候选；收录 Cisco Project Quarry 记忆投毒检测、weightprobe v0.4.3、METR Anthropic 861 次红队评估、IBM ContextForge MCP 网关 8 漏洞（相关线索）及 arXiv 4 篇（2612.38785/39352/38115/38117）。新增 Cisco Blogs AI 为 trial 来源；当前无 proposed 提案。
