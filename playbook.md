@@ -70,8 +70,8 @@
 | @TalosSecurity | X 账号 | trial | — | 近期帖与 AI 智能体网络攻击相关（ARTEX 框架），与投毒关联弱 |
 | @Unit42_Intel | X 账号 | trial | — | 近两周命中的均为通用恶意软件/供应链，与投毒关联弱 |
 | @zicokolter | X 账号 | trial | — | 学者，近期多为转推 |
-| arXiv cs.CR / cs.LG 检索（poison*、backdoor、trojan 关键词） (https://arxiv.org/list/cs.CR/new) | 网站 | core | 2026-12-23 | 2026-12-02 API 返回 403，改读列表页（webFetch）再用网页检索取 id； 每日跑一次，用 API：export.arxiv.org/api/query?search_query=all:poisoning+OR+all:backdoor&sortBy=submittedDate&sortOrder=descending&max_results=15；周末无新提交；论文只进日报，不即时提醒；X 上论文转述必须回溯到 arXiv 原文 |
-| ModelShield GitHub 安全公告 (https://github.com/HalaAli198/ModelShield/tree/main/Security_Advisories(Real_Malware_Cases)) | 网站 | watch | 2026-12-22 | HF 恶意模型在野事件一手报告；日报时用 cursor-github listCommits 查新提交（免 X 额度） |
+| arXiv cs.CR / cs.LG 检索（poison*、backdoor、trojan 关键词） (https://arxiv.org/list/cs.CR/new) | 网站 | core | 2026-12-25 | 2026-12-02 API 返回 403，改读列表页（webFetch）再用网页检索取 id； 每日跑一次，用 API：export.arxiv.org/api/query?search_query=all:poisoning+OR+all:backdoor&sortBy=submittedDate&sortOrder=descending&max_results=15；周末无新提交；论文只进日报，不即时提醒；X 上论文转述必须回溯到 arXiv 原文 |
+| ModelShield GitHub 安全公告 (https://github.com/HalaAli198/ModelShield/tree/main/Security_Advisories(Real_Malware_Cases)) | 网站 | core | 2026-12-26 | HF 恶意模型在野事件一手报告；日报时用 cursor-github listCommits 查新提交（免 X 额度） |
 | SlowMist Medium (https://slowmist.medium.com) | 网站 | trial | 2026-12-05 | 12-03 假 Qwen（timdedid Ollama GGUF）聊天模板触发 Remcos 一手分析；Web3 安全厂商，AI 模型投毒偶发；X 线索来自 @rst_cloud 自动威胁报告摘要 |
 | MACCUS (https://maccus.fr) | 网站 | trial | 2026-11-30 | 追踪 Ollama 镜像残留；单一媒体，只作第二来源 |
 | @javierbits | X 账号 | trial | 2026-12-22 | RepoBeagle 作者，HF 恶意仓库实测；工具推广色彩 |
@@ -79,8 +79,8 @@
 | Pluto Security 博客 (https://pluto.security/blog/) | 网站 | watch | 2026-10-28 | Load/Mine 活动一手来源 |
 | Malspark 博客 (https://malspark.com/blog/) | 网站 | watch | 2026-11-29 | GGUF 恶意模型一手来源；新晋，待观察产出频率 |
 | ZDI 已发布 advisory (https://www.zerodayinitiative.com/advisories/published/) | 网站 | watch | 2026-11-24 | PyTorch/DeepSpeed 等模型加载 RCE |
-| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories?query=type%3Amalware+mcp) | 网站 | watch | 2026-12-15 | GHSA/CVE 官方信号；用于“第二来源”核验；type:malware mcp 过滤可一次看到批量恶意 MCP 包（12-02 单日 11 个） |
-| StepSecurity 博客 (https://www.stepsecurity.io/blog) | 网站 | watch | 2026-12-22 | TrojanPony fork 复查（12-02）、MIOU 披露后复查（12-04，910 仓库，触发升级）；已提醒事件后续的一手来源，日报按事件名检索 |
+| GitHub Advisory Database（huggingface/pickle/mcp/langchain 等） (https://github.com/advisories?query=type%3Amalware+mcp) | 网站 | watch | 2026-12-25 | GHSA/CVE 官方信号；用于“第二来源”核验；type:malware mcp 过滤可一次看到批量恶意 MCP 包（12-02 单日 11 个） |
+| StepSecurity 博客 (https://www.stepsecurity.io/blog) | 网站 | core | 2026-12-25 | TrojanPony fork 复查（12-02）、MIOU 披露后复查（12-04，910 仓库，触发升级）；已提醒事件后续的一手来源，日报按事件名检索 |
 | Adversa AI 月报 (https://adversa.ai/blog/) | 网站 | trial | 2026-12-02 | Agent 技能安全月度汇总，二手，适合找线索 |
 | Apiiro 博客 (https://apiiro.com/blog/) | 网站 | trial | 2026-11-26 | MIOU 恶意 GitHub MCP 服务器一手报告（11-26/28）；WebFetch 被 403，靠网页检索与其 GitHub 检测仓库核验；X 上零命中，漏报 8 天 |
 | Hugging Face 官方博客/状态与安全公告 (https://huggingface.co/blog) | 网站 | watch | — | 平台声明口径；X 账号 @huggingface 几乎全是营销 |
@@ -89,7 +89,7 @@
 | AVID（AI Vulnerability Database） (https://avidml.org) | 网站 | trial | — | X 账号 AVIDml 已被封禁；网站可读性待验证 |
 | MITRE ATLAS (https://atlas.mitre.org) | 网站 | trial | — | 分类参考；X 无专属账号 |
 | OWASP GenAI Security Project (https://genai.owasp.org) | 网站 | trial | — | LLM Top 10（含数据与模型投毒）；X 无专属账号 |
-| AIR Security 研究博客 (https://www.air.security/blog-posts/) | 网站 | core | 2026-12-21 | TrojanPony（Skill 投毒 + MopsStealer）一手报告，附完整 IOC；12-10 AI Hulud（Agent 配置文件投毒蠕虫）一手报告，晚 3 天收录；两次重大事件一手来源，升 core，日报直接查博客列表（列表页为 /blog，/blog-posts/ 返回 404） |
+| AIR Security 研究博客 (https://www.air.security/blog-posts/) | 网站 | core | 2026-12-26 | TrojanPony（Skill 投毒 + MopsStealer）一手报告，附完整 IOC；12-10 AI Hulud（Agent 配置文件投毒蠕虫）一手报告，晚 3 天收录；两次重大事件一手来源，升 core，日报直接查博客列表（列表页为 /blog，/blog-posts/ 返回 404） |
 | @air__security | X 账号 | trial | 2026-12-01 | AIR Security 官方号（仅见其回复帖转发报告，简介未核实）；并入 ACC1 前先核实 |
 | Dark Reading (https://www.darkreading.com) | 网站 | watch | 2026-12-01 | 第二来源（11-30 跟进 TrojanPony）；多为转述一手报告，不单独作权威来源 |
 | Knostic 博客 (https://www.knostic.ai/blog) | 网站 | trial | 2026-12-19 | mcp-doctor StealC 一手分析（AgentMesh 扫描）；2026-12-02 才收录，需日报网页检索覆盖 |
@@ -101,7 +101,7 @@
 | Socket Threat Research 博客 (https://www.socket.dev/blog) | 网站 | trial | 2026-12-22 | 12-07 Mops Stealer 3,560 仓库报告（TrojanPony 同源），晚 4 天才经网页检索收录；X 账号 @SocketSecurity 已在 ACC1 但未命中；日报按已提醒事件名检索时覆盖 |
 | SafeDep 博客 (https://safedep.io/blog/) | 网站 | trial | 2026-12-22 | zotero-mcp-server 被投毒发布一手分析（12-10），并向 OSV malicious-packages 提交条目；PyPI/MCP 包被入侵类事件 |
 | Unit 42 timely-threat-intel 仓库 (https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel) | 网站 | trial | 2026-12-12 | GitCopies 531 域名假备份 Skill（12-05）一手 IOC；@Unit42_Intel 在 ACC1 但帖子漏收 7 天；日报查其提交列表（免 X 额度） |
-| HOL 博客/Guard 活动页 (https://hol.org/blog) | 网站 | trial | 2026-12-14 | 12-11 AI Hulud 解读、12-13 claude-utils/anthropic-utils 仿冒 Anthropic SDK 分析；多为汇总一手报告+OSV，只作第二来源与线索 |
+| HOL 博客/Guard 活动页 (https://hol.org/blog) | 网站 | trial | 2026-12-25 | 12-11 AI Hulud 解读、12-13 claude-utils/anthropic-utils 仿冒 Anthropic SDK 分析；多为汇总一手报告+OSV，只作第二来源与线索 |
 | CSA Lab Space 研究笔记 (https://labs.cloudsecurityalliance.org/research/) | 网站 | trial | 2026-12-14 | 12-13 Mops 窃取智能体配置目录研究笔记；二手汇总，只作第二来源 |
 | OpenSourceMalware 博客 (https://opensourcemalware.com/blog) | 网站 | trial | 2026-12-17 | 12-15 MIOU 回溯报告（1,381 仓库、早期波次至 2 月）；经 @rst_cloud 威胁报告聚合帖发现 |
 | The Hacker News (https://thehackernews.com) | 网站 | watch | 2026-12-21 | 第二来源（JFrog HF Spaces、Weight2Shell、Lazarus）；日报固定检索一次 |
@@ -120,7 +120,7 @@
 
 | 查询 | 频率 | 语句 | 上次收益 | 备注 |
 |---|---|---|---|---|
-| Q1 MCP 包被入侵(英) | rotate | `(ModelScope OR trust_remote_code OR auto_map OR "fake Qwen" OR "Skills package" OR "skill package") (malicious OR backdoor OR compromised OR "reverse shell" OR poisoned OR hijacked) -is:retweet has:links` | 2026-12-22 06:05 日报：原始/有用 0/0 | 2026-12-18 第六次改写：12-12 版（MCP 包被入侵）观察期满仍零有用；Knostic ModelScope auto_map 与 TermiX 官方 Skills 包投毒均未被命中，转向模型中心远程代码/Skill 分发包；观察 3 轮 |
+| Q1 模型中心/Skill/PyPI 恶意包(英) | rotate | `("skills.sh" OR "ClickFix" OR "GPUStack" OR "SGLang" OR "MAL-2026" OR trust_remote_code OR auto_map) (malicious OR backdoor OR compromised OR stealer OR poisoned OR RCE) -is:retweet has:links` | 2026-12-27 06:05 日报：旧版 0/0，已改写 | 2026-12-27 第七次改写：12-18 版连续 ≥3 轮零有用，转向近期高发实词；观察 3 轮 |
 | Q2 后门/木马模型(英) | hourly | `(backdoor OR backdoored OR trojan OR "sleeper agent") (LLM OR "language model" OR "fine-tuning" OR "model weights") -is:retweet lang:en` | 2026-12-22 06:05 日报：原始/有用 10/0 | 命中 Berkeley/UIUC/Anthropic 预训练投毒论文、模型差分检测后门论文、TrojanMaxxing 等 |
 | Q3 恶意模型/HF/pickle(英) | hourly | `("malicious model" OR "malicious models" OR pickle OR picklescan OR "model hub") ("Hugging Face" OR huggingface OR safetensors) -is:retweet lang:en` | 2026-12-22 06:05 日报：原始/有用 25/0 | 产出最高：Mir2k GGUF、JFrog ARTEX、Pluto Load/Mine、ZDI PyTorch 0day |
 | Q4 RAG/记忆投毒(英) | rotate | `("RAG poisoning" OR "poisoned RAG" OR "retrieval poisoning" OR "document poisoning" OR "poisoned documents" OR "knowledge base poisoning" OR "memory poisoning" OR "corpus poisoning") -is:retweet has:links` | 2026-12-22 06:05 日报：原始/有用 1/0 | 2026-12-02 改写（连续零收益）：去掉 lang:en，加入 retrieval/document poisoning |
@@ -208,6 +208,8 @@
 
 - 2026-12-23：Kevin 采纳 R3、R4，已更新技能 self-evolving-poison-intel、triage.py 及两个例程：小时轮脚本对命名活动/CVE/厂商报告候选输出 `[VERIFY_NOW]`（`verify_now: true`）并由当轮报告模型做 2–3 次网页核验定级；日报固定直抓 playbook 中 core 级一手厂商博客/公告列表页并与 intel 去重。
 
+- 2026-12-27：直接抓 core/watch 列表页与 Atom 源再次立功——AIR `The Naughty List`（12-26，三伙新团伙圣诞攻陷 skills.sh）与 ModelShield 两起仍在野 HF 恶意模型（`duandeyun/i599745w` 针对 GPUStack、`yolay/sglang-15976` 针对 SGLang）在 X 9 条查询中均零命中；晋升 ModelShield 与 StepSecurity 为 core。
+
 ## Open questions
 1. 是否需要把「Agent 框架/依赖包供应链」（如微软 agent-framework PyPI 事件）算进范围？目前只作边缘线索。（需 Kevin 确认）
 2. HF 官方是否有可抓取的安全公告页/RSS？（部分已答：仓库页面本身会显示禁用状态，可作平台信号；正式公告页仍未找到）
@@ -257,3 +259,4 @@
 - 2026-12-23 06:15 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-22 15:21Z，Q1/Q4/Q7/Q8 回溯 24h；原始 85、去重后新增 83；剩余 582/1000）；网页检索 5、页面/API 抓取 18；直抓 JFrog/Socket/SafeDep/StepSecurity/THN/arXiv cs.CR 列表页（AIR 500 暂不可达）。新重大事件 PyMilvus 3.0.6 官方 PyPI 投毒（OX+JFrog+StepSecurity+SafeDep+Socket 五方确认，alerted_ids 已登记）；LeaderboardCoup 后续（Vercel 通告全面移除 surge.sh、Surge.sh 关停涉事域名、StepSecurity/Snyk 跟进）；复查 LlamaFactory fsdp2.py 仍未修复、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-22 全部 177 条 needs_review 与 Q6/Q8 原始帖；收录 FastMCP GHSA-c2xp-w798-5c6j（已修复）、Open Interpreter CI（边缘线索）、Uber 红队权重后门、METR 评估及 arXiv 3 篇（2612.32876/33203/31553）。relevance 正则补 pymilvus/FastMCP。R3/R4 仍 proposed（补 12-23 证据）。
 - 2026-12-24 06:08 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-23 15:00Z，Q1/Q4/Q7/Q8 回溯 24h；未见新帖 96、筛选 52；剩余 551/1000）；网页检索 8、页面/API 抓取 23；直抓 JFrog/AIR/Socket/SafeDep/StepSecurity/OX/THN/arXiv cs.CR+cs.LG 列表页（全部可达）及 ModelShield/Unit42 GitHub 提交。过去 24h 已提醒事件 JFrog Hugging Face 40+ 恶意 LoRA 仓（12-23 23:25 UTC+8）复查：reyaelora7976 仍禁用，introvoyz041/lora-pkl-69ff55 仍在线（108 次下载）。通过 ModelShield 提交新发现并定级重大事件 hands0mSam/zz-tiny-gpt2-r1~r3（Pickle RCE + auto_map 双路径投放持久化 C2 后门，HF 已禁用、r3 下载 37 次，已登记 alerted_ids）。跟进 PyMilvus（Semgrep/Aikido/CSA/Upwind/Uptycs 复核与规则）、LeaderboardCoup（规模升至约 10,000 个恶意 Skill）；复查 LlamaFactory fsdp2.py 仍未修复、AmbreAi 仍禁用（2,658）、ModelScope qwen4-kitx 仍在线（11）。复核 12-23 全部 96 条 review/verify_now 与 Q6/Q8 原始帖；收录 DeepMind 实时监督 Agent、NVIDIA SkillSpector、Snyk Agent Scan、OWASP AIVSS v1.0 及 arXiv 6 篇（2612.37432/36131/36512/36208/37313/01780）。relevance 正则补 reyaelora7976/introvoyz041/fal-lora/hands0mSam/zz-tiny-gpt2/pymilvus/FastMCP。R1–R4 均已 approved，当前无 proposed 提案。
 - 2026-12-25 06:08 日报轮：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-24 14:00Z，Q1/Q4/Q7/Q8 回溯 24h；未见新帖 94；剩余 541/1000）；网页检索 9、页面/API 抓取 25；直抓 core 级 JFrog（/post/，最新 12-23）与 AIR（/blog，最新 12-21）及 Socket/SafeDep/StepSecurity RSS/OX/THN/arXiv cs.CR+cs.LG（均可达），Unit42 GitHub API 403 限流改走 Atom 200（无投毒新 IOC），ModelShield Atom 无新报告。过去 24h 无新增重大事件；跟进 LeaderboardCoup（JFrog 12-24 通报活动暂歇且 C2 停解析、VentureBeat 实测 skills.sh 5 小时审核滞后 + Vercel 公告、Hermes Agent v1.1.0 切断 skills.sh/ClawHub 并启用撤销清单）；复查 introvoyz041/lora-pkl-69ff55 仍在线且下载增至 138（+30），reyaelora7976/zz-tiny-gpt2-r3/AmbreAi 仍禁用，LlamaFactory fsdp2.py 仍未修补，ModelScope qwen4-kitx 仍在线（11）。复核 12-24 全部 64 条小时轮候选；收录 Cisco Project Quarry 记忆投毒检测、weightprobe v0.4.3、METR Anthropic 861 次红队评估、IBM ContextForge MCP 网关 8 漏洞（相关线索）及 arXiv 4 篇（2612.38785/39352/38115/38117）。新增 Cisco Blogs AI 为 trial 来源；当前无 proposed 提案。
+- 2026-12-27 06:15 日报轮（覆盖 48h，补 12-26 日报缺失）：X 9 次（ACC1/Q2/Q3/Q5/Q6 自 12-26 15:15Z，Q1/Q4/Q7/Q8 自 12-25 22:00Z；未见新帖 74；剩余 551/1000）；网页检索 10、页面/API 抓取 25；直抓 JFrog/AIR/Socket/SafeDep/StepSecurity/GHSA_MCP/Unit42 Atom/ModelShield Atom/THN/arXiv cs.CR+cs.LG（全部 HTTP 200，无抓取失败）。新触发重大事件 AIR `The Naughty List`（三伙新团伙圣诞攻陷 skills.sh，4 个核心恶意仓实测仍 HTTP 200，已写提醒稿并登记 alerted_ids）；跟进 12-26 已提醒 SkillRoulette（OrbitWalrusWeb8 仓已 404）与 12-25 已提醒 AdalFlow（PyPI 仍 404、OpenSSF MAL-2026-22343 发布）；新增 ModelShield 两起仍在野 HF 恶意模型（duandeyun/i599745w 49 下载、yolay/sglang-15976 30 下载，暂列 alert_candidate）与 GHSA-q5mp-qqvh-6877（bitget-wallet-mcp PyPI 下架）；复查 introvoyz041/lora-pkl-69ff55 仍在线且下载增至 217（+79），LlamaFactory fsdp2.py 仍未修补，ModelScope qwen4-kitx 仍在线（11）；收录 transformers CVE-2026-10614/12499（已修补）、SGLang CVE-2026-15976、mcpvet/splicedock、博客园 GEO 处罚及 arXiv 3 篇（2612.40629/2611.32755/2612.39801）。晋升 ModelShield/StepSecurity 为 core，改写 Q1，relevance 正则补新事件名；当前无 proposed 提案。
